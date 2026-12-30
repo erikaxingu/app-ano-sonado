@@ -1,29 +1,148 @@
-<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="only light"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi Año Soñado"><title>Mi Año Soñado</title>
-<style>[hidden]{display:none!important}:root{--bg:#fdf6f5;--soft:#f8e1e4;--ac:#a84f66;--ink:#43303a}[data-t=lila]{--bg:#f9f7fe;--soft:#e9e1fa;--ac:#6f52ad}[data-t=durazno]{--bg:#fff8f3;--soft:#fde3d3;--ac:#a9502f}[data-t=salvia]{--bg:#f6f9f4;--soft:#dfebda;--ac:#4d704a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}header,h3,.word{font-family:Georgia,serif;color:var(--ac)}header{font-size:27px;text-align:center;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 4px}
-nav,main,footer{max-width:560px;margin:auto;padding:12px}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}nav span{display:block;font-size:22px}nav button{font-size:11.5px;padding:8px 2px}
-button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--soft);border-radius:14px;padding:10px 12px}.pri,[aria-current=true]{background:var(--ac);border-color:var(--ac);color:#fff}
-input:not([type=checkbox]),select,textarea{display:block;width:100%}label{display:block;margin:8px 0}.chk{display:flex;gap:8px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
-.card{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:14px;margin:10px 0;overflow-wrap:anywhere}p{white-space:pre-line}h3{margin:4px 0}.word{font-size:32px;text-align:center;font-style:italic}.acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-progress{width:100%;accent-color:var(--ac)}.week{color:var(--ac);font-size:20px}.board{columns:2;column-gap:10px}figure{break-inside:avoid;margin:0 0 10px;background:var(--soft);border-radius:16px;overflow:hidden}figure img{width:100%;display:block}figure p{font:italic 19px Georgia,serif;text-align:center;margin:0;padding:26px 10px}figcaption{display:flex;justify-content:space-between;align-items:center;padding:2px 10px;font-size:12px}figcaption button{border:0;background:none}
-dialog{width:min(500px,94vw);border:0;border-radius:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0006}footer{text-align:center;font-size:12px;padding-bottom:80px}</style></head><body><header id="h"></header><nav id="nav"></nav><main id="m"></main><footer>Tus datos se guardan solo en este dispositivo.<br>Creado por Erika Xingu · InterData.mx</footer><dialog id="d"></dialog><script>
-const $=s=>document.querySelector(s),KEY='vision_v1';
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="only light"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi Año Soñado"><meta name="description" content="Tu año soñado: tablero de sueños, metas, hábitos, calendario menstrual, diario y bienestar. AppIA - 2026"><meta property="og:title" content="Mi Año Soñado"><meta property="og:description" content="Tablero de sueños, metas, hábitos, calendario menstrual, diario y bienestar. AppIA - 2026"><meta property="og:type" content="website"><meta property="og:url" content="https://app-ano-sonado.pages.dev/"><meta property="og:image" content="https://app-ano-sonado.pages.dev/og-ano.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mi Año Soñado"><meta property="og:site_name" content="Mi Año Soñado"><meta property="og:locale" content="es_MX"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mi Año Soñado"><meta name="twitter:description" content="Tablero de sueños, metas, hábitos, calendario menstrual, diario y bienestar. AppIA - 2026"><meta name="twitter:image" content="https://app-ano-sonado.pages.dev/og-ano.png"><title>Mi Año Soñado</title>
+<style>[hidden]{display:none!important}:root{--bg:#fdf6f5;--soft:#f8e1e4;--ac:#a84f66;--ink:#43303a;--gold:#c9a24b;--card:#fffdfb}
+[data-t=lila]{--bg:#f9f7fe;--soft:#e9e1fa;--ac:#6f52ad}[data-t=durazno]{--bg:#fff8f3;--soft:#fde3d3;--ac:#a9502f}[data-t=salvia]{--bg:#f6f9f4;--soft:#dfebda;--ac:#4d704a}
+[data-t=lavanda]{--bg:#f8f5ff;--soft:#e6dcf7;--ac:#7a5aa6;--ink:#3d3350}[data-t=menta]{--bg:#f3fbf7;--soft:#d7efe2;--ac:#3f7d63;--ink:#2f4038}
+[data-t=dorado]{--bg:#fffaf0;--soft:#f3e3bd;--ac:#9a741f;--ink:#453a24}[data-t=rosa]{--bg:#fdf6f5;--soft:#f8e1e4;--ac:#a84f66;--ink:#43303a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif;
+background:
+ radial-gradient(420px 260px at 12% -40px,var(--soft) 0,transparent 70%),
+ radial-gradient(380px 240px at 95% 120px,var(--soft) 0,transparent 70%),
+ linear-gradient(180deg,var(--bg),#fff 55%,var(--bg));
+background-attachment:fixed;min-height:100dvh}
+header,h3,.word,.banner h2{font-family:Georgia,'Times New Roman',serif;color:var(--ac)}
+header{max-width:560px;margin:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 12px 2px;text-align:center}
+.hero{position:relative;overflow:hidden;border:1px solid var(--soft);border-radius:120px 120px 26px 26px;
+background:linear-gradient(165deg,#fff 0%,var(--soft) 58%,#fff 130%);box-shadow:0 14px 34px #a84f6622;padding:8px 18px 16px}
+.hero svg{display:block;width:100%;height:118px}
+.hero .titulo{font-family:Georgia,serif;font-size:30px;line-height:1.15;color:var(--ac);margin-top:-6px}
+.hero .sub{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+nav,main,footer{max-width:560px;margin:auto;padding:12px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+nav button{font-size:11.5px;padding:9px 2px 8px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:3px;background:#ffffffcc;box-shadow:0 4px 14px #a84f6614}
+nav button svg{width:26px;height:26px}
+nav button[aria-current=true]{background:linear-gradient(160deg,var(--ac),var(--ac));color:#fff;box-shadow:0 8px 20px #a84f6640}
+nav button[aria-current=true] svg *{stroke:#fff!important;fill:none}
+nav button[aria-current=true] svg .fill{fill:#fff!important;stroke:none}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--soft);border-radius:14px;padding:10px 12px}
+button{cursor:pointer}button:active{transform:scale(.98)}
+.pri{background:linear-gradient(160deg,var(--ac),var(--ac));border-color:var(--ac);color:#fff;box-shadow:0 6px 16px #a84f6633}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;background:#fffdfb}
+label{display:block;margin:8px 0}.chk{display:flex;gap:8px;align-items:center}input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--soft);border-radius:24px;padding:16px;margin:12px 0;overflow-wrap:anywhere;box-shadow:0 8px 24px #a84f6612}
+p{white-space:pre-line}
+h3{margin:4px 0 8px;font-size:19px;display:flex;align-items:center;gap:8px}
+h3 .hicon{flex:0 0 auto;width:24px;height:24px;display:inline-flex}
+h3 .hicon svg{width:24px;height:24px}
+.word{font-size:32px;text-align:center;font-style:italic}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.banner{position:relative;overflow:hidden;border:1px solid var(--soft);border-radius:90px 90px 24px 24px;
+background:linear-gradient(160deg,#fff,var(--soft) 75%);box-shadow:0 10px 26px #a84f6618;padding:10px 18px 14px;margin:4px 0 14px;text-align:center}
+.banner svg{display:block;width:100%;height:86px}
+.banner h2{margin:0;font-size:25px;font-weight:600}
+.banner p{margin:2px 0 0;font-size:13px;color:var(--ink);opacity:.75}
+progress{width:100%;accent-color:var(--ac);height:14px}
+.week{color:var(--ac);font-size:20px;letter-spacing:2px}
+.board{columns:2;column-gap:10px}
+figure{break-inside:avoid;margin:0 0 10px;background:linear-gradient(160deg,#fff,var(--soft));border:1px solid var(--soft);border-radius:70px 70px 18px 18px;overflow:hidden;box-shadow:0 6px 18px #a84f6614}
+figure img{width:100%;display:block}figure p{font:italic 19px Georgia,serif;text-align:center;margin:0;padding:34px 12px;color:var(--ac)}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 10px;font-size:12px}
+figcaption button{border:0;background:none;padding:6px}
+dialog{width:min(500px,94vw);border:1px solid var(--soft);border-radius:26px;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px #43303a33}
+dialog::backdrop{background:#43303a55;backdrop-filter:blur(3px)}
+footer{text-align:center;font-size:12px;padding-bottom:80px;opacity:.8}
+#temaBar{max-width:560px;margin:auto;padding:8px 12px 0;text-align:right}
+#temaBar button{font-size:13px;padding:7px 14px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;background:#ffffffcc}
+#temaBar button svg{width:18px;height:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal b{font-size:12px;color:var(--ac)}.cal span{padding:7px 0;border-radius:12px;background:var(--bg)}
+.cal .per{background:#f3b8c6;color:#7a1f3d;font-weight:700}.cal .fer{background:#ffe3b3;color:#7a4a00}
+.cal .ovu{background:#d9c7f5;color:#4b2a7a;font-weight:700}.cal .hoy{outline:2px solid var(--ac)}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:8px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:7px;border:1px solid #0002}
+small{opacity:.75;letter-spacing:.02em}
+.trae{margin:18px 0}.trae h3{justify-content:center}.traeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.traeCard{background:var(--card);border:1px solid var(--soft);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:3px;box-shadow:0 8px 24px #a84f6612}.traeCard .ico{width:28px;height:28px}.traeCard .ico svg{width:28px;height:28px}.traeCard span{font-size:13px;opacity:.8}.msg{min-height:1.2em}#syncEstado{max-width:560px;margin:auto;padding:0 12px;font-size:12.5px;opacity:.8;text-align:center}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+</style></head><body><header id="h"></header><div id="temaBar"></div><nav id="nav"></nav><main id="m"></main><div id="syncEstado" role="status"></div><footer>Tus datos se respaldan en tu cuenta.<br>AppIA - 2026</footer><dialog id="d"></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const $=s=>document.querySelector(s),KEY='vision_v1',TKEY='ano_sonado_tema';
+const TEMAS=[['rosa','Rosa','#f8e1e4'],['lavanda','Lavanda','#e6dcf7'],['durazno','Durazno','#fde3d3'],['menta','Menta','#d7efe2'],['dorado',' Dorado','#f3e3bd']];
+const normTema=t=>({lila:'lavanda',salvia:'menta','':'rosa'})[t]||t||'rosa';
 const AREAS=['Salud','Amor','Familia','Dinero','Trabajo','Viajes','Crecimiento','Diversión'];
 const A=['area','Área',AREAS];
 const S={metas:[['desc','Mi meta'],A,['porque','¿Por qué es importante?','area'],['fecha','Fecha objetivo','date'],['trim','Trimestre',['1','2','3','4']],['pasos','Pasos (uno por línea)','area'],['costo','¿Cuánto cuesta? ($, opcional)','number'],['ahorrado','Ya ahorré ($)','number']],
-habitos:[['desc','Hábito'],A],
-diario:[['desc','Título'],['tipo','Tipo',['Gratitud','Logro','Revisión del mes','Pensamiento']],['fecha','Fecha','date'],['notas','Escribe','area']]};
-const empty=()=>({fotos:[],metas:[],habitos:[],diario:[],palabra:'',nombre:'',tema:'',prio:['','','']});
+habitos:[['desc','Hábito'],['tipo','Tipo',['Lectura','Ejercicio','Agua','Descanso','Otro']],A,['metaSem','Veces por semana','number']],
+diario:[['desc','Título'],['tipo','Tipo',['Gratitud','Logro','Revisión del mes','Pensamiento','Recuerdo']],['fecha','Fecha','date'],['notas','Escribe','area'],['aprendi','¿Qué aprendí hoy?','area'],['cambiar','¿Qué quiero cambiar?','area']],
+finanzas:[['desc','Mi meta de ahorro'],['tipo','Tipo',['Ahorro','Compra','Viaje','Otro']],['objetivo','Cantidad objetivo ($)','number'],['fecha','Fecha límite','date']],
+bienestar:[['desc','¿Cómo me siento hoy?'],['fecha','Fecha','date'],['emocion','Emoción',['Feliz','Tranquila','Motivada','Cansada','Triste','Ansiosa','Enojada','Otra']],['energia','Energía (1-10)','number'],['sueno','Calidad del sueño',['Muy buena','Buena','Regular','Mala']],['gratitud','Diario de gratitud','area'],['momento','Momento importante','area'],['autocuidado','Autocuidado de hoy','area']],
+experiencias:[['desc','Quiero…'],['tipo','Tipo',['Lugar por conocer','Experiencia','Libro por leer','Actividad','Reto personal']],['fecha','Para cuándo (opcional)','date']],
+crecimiento:[['desc','Quiero aprender…'],['tipo','Tipo',['Curso','Habilidad','Libro','Certificación','Proyecto personal','Aprendizaje']],['estado','Estado',['Pendiente','En curso','Terminado']],['notas','Lo que aprendí','area']]};
+const SINTOMAS=['Cólicos','Dolor de cabeza','Hinchazón','Antojos','Acné','Sensibilidad','Náuseas','Dolor de espalda'];
+const empty=()=>({fotos:[],metas:[],habitos:[],diario:[],agenda:[],finanzas:[],bienestar:[],experiencias:[],crecimiento:[],meses:{},carta:'',ciclo:{ultima:'',ciclo:28,periodo:5,registros:[]},palabra:'',nombre:'',tema:'',prio:['','','']});
 const valid=o=>o&&['fotos','metas','habitos','diario','prio'].every(k=>Array.isArray(o[k]));
-let db,locked=false,view='tablero';
+let db,locked=false,view='inicio',calMes=new Date();calMes.setDate(1);
 try{const r=localStorage.getItem(KEY);db=r?JSON.parse(r):empty();if(!valid(db))throw 0}catch{db=empty();locked=true;alert('No se pudieron leer tus datos. No se guardará nada para no sobrescribirlos.')}
-function save(){if(locked)return true;try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch{alert('No hay más espacio. Borra alguna foto y descarga un respaldo.');return false}}
+db.tema=normTema(localStorage.getItem(TKEY)||db.tema);['agenda','finanzas','bienestar','experiencias','crecimiento'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});if(!db.meses||typeof db.meses!=='object')db.meses={};if(typeof db.carta!=='string')db.carta='';if(!db.ciclo||typeof db.ciclo!=='object')db.ciclo={ultima:'',ciclo:28,periodo:5,registros:[]};db.ciclo.ciclo=+db.ciclo.ciclo||28;db.ciclo.periodo=+db.ciclo.periodo||5;if(!Array.isArray(db.ciclo.registros))db.ciclo.registros=[];
+
+const SUPABASE_URL='https://zyqpdvktmkwxwnrlsdkz.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5cXBkdmt0bWt3eHducmxzZGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NjA0NjUsImV4cCI6MjExNDEzNjQ2NX0._-sVyBGjlvqU6nRmJ3WfM2HBz_nOYRuxMIZDTVCb2Ss';
+const sb=window.supabase?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let sessionUser=null,authMode='login',authChecked=false,syncTimer=null,syncing=false,syncQueued=false,pulledFor=null;
+function normalizeDb(){db.tema=normTema(localStorage.getItem(TKEY)||db.tema);['agenda','finanzas','bienestar','experiencias','crecimiento'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});if(!db.meses||typeof db.meses!=='object')db.meses={};if(typeof db.carta!=='string')db.carta='';if(!db.ciclo||typeof db.ciclo!=='object')db.ciclo={ultima:'',ciclo:28,periodo:5,registros:[]};db.ciclo.ciclo=+db.ciclo.ciclo||28;db.ciclo.periodo=+db.ciclo.periodo||5;if(!Array.isArray(db.ciclo.registros))db.ciclo.registros=[]}
+function setSync(t){const e=$('#syncEstado');if(e)e.textContent=t}
+function scheduleSync(){if(!sessionUser||!sb)return;clearTimeout(syncTimer);syncTimer=setTimeout(pushCloud,800)}
+async function pushCloud(){if(!sessionUser||!sb||locked)return;if(syncing){syncQueued=true;return}syncing=true;try{const {error}=await sb.from('ano_sonado_backups').upsert({user_id:sessionUser.id,payload:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;setSync('Respaldo automático activo · '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}))}catch(err){console.warn('Respaldo automático:',err?.message||err);setSync('No se pudo respaldar en la nube; tus datos siguen en este navegador.')}syncing=false;if(syncQueued){syncQueued=false;scheduleSync()}}
+async function pullCloud(){if(!sessionUser||!sb)return;try{const {data,error}=await sb.from('ano_sonado_backups').select('payload').eq('user_id',sessionUser.id).maybeSingle();if(error)throw error;if(data&&valid(data.payload)){db=data.payload;locked=false;normalizeDb();try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}setSync('Respaldo automático activo')}else if(!locked){await pushCloud()}else setSync('Respaldo automático activo')}catch(err){console.warn('Descarga de respaldo:',err?.message||err);setSync('No se pudo bajar tu respaldo; se muestran los datos de este navegador.')}}
+function sbError(err){const m=(err?.message||'').toLowerCase();if(m.includes('invalid login'))return 'Correo o contraseña incorrectos.';if(m.includes('already registered')||m.includes('already exists'))return 'Ese correo ya tiene cuenta. Entra con tu contraseña.';if(m.includes('password'))return 'La contraseña debe tener al menos 6 caracteres.';if(m.includes('email'))return 'Revisa tu correo.';if(m.includes('rate limit'))return 'Se alcanzó el límite por ahora. Espera unos minutos.';return 'No se pudo completar. Revisa tu conexión e inténtalo de nuevo.'}
+function applyTema(t){db.tema=normTema(t);document.documentElement.dataset.t=db.tema;try{localStorage.setItem(TKEY,db.tema)}catch{}save()}
+function temaDialog(){open(h3('Tema'),el('p',{textContent:'Elige tu paleta femenina'}),acts(...TEMAS.map(([v,t,c])=>{const b=btn('',()=>{applyTema(v);$('#d').close();render()},db.tema===v?'pri':'');b.append(el('span',{className:'sw',style:'background:'+c}),t);return b})),acts(btn('Cerrar',()=>$('#d').close())))}
+function save(){if(locked)return true;try{localStorage.setItem(KEY,JSON.stringify(db))}catch{alert('No hay más espacio. Borra alguna foto y descarga un respaldo.');return false}scheduleSync();return true}
 function el(t,p={},...k){const e=Object.assign(document.createElement(t),p);e.append(...k);return e}
 const btn=(t,f,c='')=>el('button',{type:'button',textContent:t,onclick:f,className:c});
-const card=(...k)=>el('div',{className:'card'},...k),h3=t=>el('h3',{textContent:t}),acts=(...k)=>el('div',{className:'acts'},...k);
+const card=(...k)=>el('div',{className:'card'},...k),acts=(...k)=>el('div',{className:'acts'},...k);
+function h3(t){const e=el('h3',{});e.innerHTML='<span class="hicon" aria-hidden="true">'+flowerIcon()+'</span>';e.append(document.createTextNode(t));return e}
 const iso=d=>d.toLocaleDateString('sv'),id=()=>Date.now().toString(36),done=()=>{save();render()};
 const money=n=>Number(n||0).toLocaleString('es-MX',{style:'currency',currency:'MXN'});
 const open=(...k)=>{$('#d').replaceChildren(...k);$('#d').showModal()};
+/* Arte femenino en SVG inline: flores, luna y arco (sin emojis) */
+const AC='var(--ac)',GD='var(--gold)',SF='var(--soft)';
+function petals(cx,cy,r,fill,op=1){let o='';for(let i=0;i<6;i++){const a=i*60;o+='<ellipse cx="'+cx+'" cy="'+(cy-r)+'" rx="'+(r*.52)+'" ry="'+r+'" fill="'+fill+'" opacity="'+op+'" transform="rotate('+a+' '+cx+' '+cy+')"/>'}return o+'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.42)+'" fill="'+GD+'"/>'}
+function leaf(x,y,rot,sc=1){return '<path d="M0 0 Q '+(10*sc)+' '+(-14*sc)+' '+(24*sc)+' '+(-16*sc)+' Q '+(20*sc)+' '+(-2*sc)+' 0 0Z" fill="'+SF+'" stroke="'+AC+'" stroke-width="1.4" transform="translate('+x+' '+y+') rotate('+rot+')"/>'}
+function star4(cx,cy,r,fill=GD){return '<path d="M'+cx+' '+(cy-r)+' Q'+(cx+r*.18)+' '+(cy-r*.18)+' '+(cx+r)+' '+cy+' Q'+(cx+r*.18)+' '+(cy+r*.18)+' '+cx+' '+(cy+r)+' Q'+(cx-r*.18)+' '+(cy+r*.18)+' '+(cx-r)+' '+cy+' Q'+(cx-r*.18)+' '+(cy-r*.18)+' '+cx+' '+(cy-r)+'Z" fill="'+fill+'"/>'}
+function crescent(cx,cy,r){return '<path d="M '+(cx+r*.75)+' '+(cy-r)+' A '+r+' '+r+' 0 1 0 '+(cx+r*.75)+' '+(cy+r)+' A '+(r*.82)+' '+(r*.82)+' 0 1 1 '+(cx+r*.75)+' '+(cy-r)+'Z" fill="'+GD+'"/>'}
+function archPath(cx,top,w,h){const x=cx-w/2;return 'M'+x+' '+(top+h)+' L'+x+' '+(top+w/2)+' A '+(w/2)+' '+(w/2)+' 0 0 1 '+(x+w)+' '+(top+w/2)+' L'+(x+w)+' '+(top+h)}
+function flowerIcon(){return '<svg viewBox="0 0 48 48" aria-hidden="true">'+petals(24,24,10,SF)+leaf(24,38,18,.7)+leaf(24,38,162,.7)+'</svg>'}
+const ICONS={
+inicio:'<svg viewBox="0 0 48 48"><path d="'+archPath(24,6,30,38)+'" fill="none" stroke="'+AC+'" stroke-width="2.4"/>'+crescent(24,22,9)+star4(34,13,4)+petals(13,38,5,SF)+'</svg>',
+tablero:'<svg viewBox="0 0 48 48">'+petals(24,20,11,SF)+'<path d="M24 32 Q23 40 24 45" stroke="'+AC+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+leaf(24,40,-8,.8)+leaf(24,40,168,.8)+'</svg>',
+metas:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="'+AC+'" stroke-width="2.2"/><circle cx="24" cy="24" r="9.5" fill="'+SF+'"/>'+star4(24,24,6,AC)+'</svg>',
+habitos:'<svg viewBox="0 0 48 48"><path d="M24 44 Q22 28 24 10" stroke="'+AC+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+leaf(23,34,-24,1)+leaf(25,27,204,1)+leaf(23,19,-24,.85)+petals(24,10,5.5,SF)+'</svg>',
+plan:'<svg viewBox="0 0 48 48"><path d="'+archPath(24,7,32,37)+'" fill="#fff" stroke="'+AC+'" stroke-width="2.2"/><path d="M15 24h18M15 31h18M15 38h11" stroke="'+GD+'" stroke-width="2.4" stroke-linecap="round"/>'+crescent(24,15,5)+'</svg>',
+finanzas:'<svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="16" fill="'+SF+'" stroke="'+GD+'" stroke-width="2.2"/><circle cx="24" cy="25" r="11.5" fill="none" stroke="'+GD+'" stroke-width="1.4" stroke-dasharray="3 3"/>'+petals(24,25,6,'#fff')+'</svg>',
+bienestar:'<svg viewBox="0 0 48 48"><path d="M24 41 C10 31 8 20 14 14 C19 9 24 13 24 18 C24 13 29 9 34 14 C40 20 38 31 24 41Z" fill="'+SF+'" stroke="'+AC+'" stroke-width="2.2"/>'+petals(24,23,5,'#fff')+'</svg>',
+experiencias:'<svg viewBox="0 0 48 48">'+star4(24,22,15,AC)+star4(24,22,7,'#fff')+petals(10,40,4.5,SF)+petals(38,40,4.5,SF)+'</svg>',
+crecimiento:'<svg viewBox="0 0 48 48"><path d="M24 44 Q24 32 24 24" stroke="'+AC+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+leaf(24,30,-30,1.15)+leaf(24,24,210,1.15)+'<path d="M12 44h24" stroke="'+GD+'" stroke-width="2.4" stroke-linecap="round"/></svg>',
+diario:'<svg viewBox="0 0 48 48"><path d="M24 12 C19 8 12 8 8 10 L8 38 C12 36 19 36 24 40 C29 36 36 36 40 38 L40 10 C36 8 29 8 24 12Z" fill="#fff" stroke="'+AC+'" stroke-width="2.2"/><path d="M24 12 L24 40" stroke="'+SF+'" stroke-width="2.4"/>'+petals(24,23,5,SF)+'</svg>',
+mensual:'<svg viewBox="0 0 48 48">'+crescent(14,24,8)+'<circle cx="27" cy="24" r="8" fill="'+SF+'" stroke="'+AC+'" stroke-width="1.8"/>'+star4(40,24,6)+'</svg>',
+retro:'<svg viewBox="0 0 48 48"><path d="'+archPath(24,8,34,36)+'" fill="none" stroke="'+AC+'" stroke-width="2.2"/><circle cx="24" cy="27" r="8" fill="'+GD+'"/><path d="M10 38 Q17 33 24 38 Q31 43 38 38" fill="none" stroke="'+AC+'" stroke-width="2" stroke-linecap="round"/></svg>',
+logros:'<svg viewBox="0 0 48 48"><path d="M14 42 Q8 28 14 12 M34 42 Q40 28 34 12" fill="none" stroke="'+AC+'" stroke-width="2" stroke-linecap="round"/>'+leaf(12,34,-40,.8)+leaf(11,25,-55,.8)+leaf(13,16,-70,.8)+leaf(36,34,220,.8)+leaf(37,25,235,.8)+leaf(35,16,250,.8)+star4(24,24,8)+'</svg>',
+yo:'<svg viewBox="0 0 48 48"><path d="'+archPath(24,5,28,39)+'" fill="'+SF+'" stroke="'+AC+'" stroke-width="2.2"/><path d="M17 34 L29 16 M21 38 L33 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'+petals(24,42,4.5,'#fff')+'</svg>',
+tema:'<svg viewBox="0 0 48 48">'+petals(24,24,13,SF)+'<circle cx="24" cy="13" r="3.4" fill="'+AC+'"/><circle cx="34" cy="30" r="3.4" fill="'+GD+'"/><circle cx="14" cy="30" r="3.4" fill="#fff" stroke="'+AC+'"/></svg>'};
+function heroArt(){return '<svg viewBox="0 0 520 118" aria-hidden="true">'
++'<path d="'+archPath(260,8,150,104)+'" fill="#ffffff88" stroke="'+AC+'" stroke-width="2"/>'
++'<path d="'+archPath(260,20,122,92)+'" fill="none" stroke="'+GD+'" stroke-width="1.4" stroke-dasharray="2 5" stroke-linecap="round"/>'
++crescent(260,52,24)+star4(292,34,8)+star4(232,30,5)+star4(300,66,5)
++petals(92,72,17,SF)+petals(140,92,12,'#fff')+petals(428,72,17,SF)+petals(380,92,12,'#fff')
++leaf(104,96,-14,1.3)+leaf(416,96,194,1.3)+leaf(150,104,-8,1)+leaf(370,104,188,1)
++'<circle cx="66" cy="40" r="3" fill="'+GD+'"/><circle cx="454" cy="40" r="3" fill="'+GD+'"/><circle cx="180" cy="30" r="2.4" fill="'+AC+'"/><circle cx="340" cy="30" r="2.4" fill="'+AC+'"/></svg>'}
+const SUBS={inicio:'Tu agenda, tu ciclo y tu palabra del año',tablero:'Tu tablero de sueños',metas:'Metas por categorías, paso a paso',habitos:'Rachas y constancia con calma',plan:'Tu año por trimestres',finanzas:'Ahorro, compras y viajes soñados',bienestar:'Emociones, energía y autocuidado',experiencias:'Lugares, libros y retos por vivir',crecimiento:'Cursos, habilidades y aprendizajes',diario:'Recuerdos y gratitud de cada día',mensual:'Objetivos y cierre de cada mes',retro:'Tu año en retrospectiva',logros:'Todo lo que ya lograste'};
+function banner(k){const t=VIEWS[k][1];return el('section',{className:'banner',innerHTML:
+'<svg viewBox="0 0 520 86" aria-hidden="true"><path d="'+archPath(260,4,110,78)+'" fill="#ffffff88" stroke="'+AC+'" stroke-width="1.8"/>'
++petals(120,52,14,SF)+petals(400,52,14,SF)+petals(168,68,9,'#fff')+petals(352,68,9,'#fff')
++leaf(132,74,-12,1.1)+leaf(388,74,192,1.1)+star4(196,26,6)+star4(324,26,6)+'</svg>'
++'<div style="width:52px;height:52px;margin:-58px auto 2px;position:relative">'+ICONS[k]+'</div>'
++'<h2>'+t+'</h2><p>'+(SUBS[k]||'')+'</p>'})}
+
 function remove(k,r){if(confirm('¿Borrar?')){db[k]=db[k].filter(x=>x!==r);done()}}
 function form(k,r){const inputs={};const fields=S[k].map(([f,l,t])=>{const i=Array.isArray(t)?el('select',{},...t.map(x=>new Option(x,x))):el(t==='area'?'textarea':'input');if(i.tagName==='INPUT'){i.type=t||'text';if(t==='number')i.min=0}if(i.tagName==='TEXTAREA')i.rows=4;
 if(r[f]!=null)i.value=r[f];else if(f==='fecha'&&k==='diario')i.value=iso(new Date());i.required=f==='desc';inputs[f]=i;return el('label',{},l,i)});
@@ -34,35 +153,112 @@ const url=URL.createObjectURL(file);try{const im=await load(url),k=Math.min(1,60
 function board(){const sel=el('select',{},...AREAS.map(x=>new Option(x,x))),file=el('input',{type:'file',accept:'image/*',multiple:true,hidden:true,onchange:()=>addPhoto(file,sel.value)});
 return [card(el('div',{className:'word',textContent:db.palabra||'Mi palabra del año'}),acts(btn('Cambiar palabra',()=>{view='plan';render()}))),
 el('label',{},'Área',sel),file,acts(btn('+ Fotos',()=>file.click(),'pri'),btn('+ Frase',()=>{const t=prompt('Escribe tu frase');if(t?.trim()&&db.fotos.length<24){db.fotos.push({id:id(),area:sel.value,frase:t.trim().slice(0,90)});done()}}),btn('Guardar como imagen',wallpaper)),
-el('div',{className:'board'},...db.fotos.map(f=>el('figure',{},f.img?el('img',{src:f.img,alt:f.area}):el('p',{textContent:f.frase}),el('figcaption',{},f.area,btn('✕',()=>remove('fotos',f))))))]}
+card(h3('Sueños cumplidos: '+db.fotos.filter(f=>f.cumplido).length+' de '+db.fotos.length),el('p',{textContent:AREAS.map(a=>a+': '+db.fotos.filter(f=>f.area===a).length).join(' · ')})),el('div',{className:'board'},...db.fotos.map(f=>el('figure',{},f.img?el('img',{src:f.img,alt:f.area}):el('p',{textContent:(f.cumplido?'':'')+f.frase}),el('figcaption',{},(f.cumplido?'':'')+f.area,btn(f.cumplido?'Desmarcar':'¡Cumplido!',()=>{f.cumplido=!f.cumplido;done()}),btn('',()=>remove('fotos',f))))))]}
 async function wallpaper(){if(!db.fotos.length)return alert('Agrega primero una foto o frase.');
 const c=el('canvas',{width:1080,height:1920}),x=c.getContext('2d'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-x.fillStyle=css('--bg');x.fillRect(0,0,1080,1920);x.textAlign='center';x.textBaseline='middle';x.fillStyle=css('--ac');x.font='bold 110px Georgia';x.fillText('2027',540,230);x.font='italic 54px Georgia';x.fillText(db.palabra,540,330,1000);
+x.fillStyle=css('--bg');x.fillRect(0,0,1080,1920);
+const flor=(cx,cy,r)=>{x.save();x.translate(cx,cy);for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.beginPath();x.ellipse(0,-r,r*.52,r,0,0,7);x.fillStyle=css('--soft');x.fill()}x.beginPath();x.arc(0,0,r*.42,0,7);x.fillStyle='#c9a24b';x.fill();x.restore()};
+const estrella=(cx,cy,r)=>{x.beginPath();x.moveTo(cx,cy-r);x.quadraticCurveTo(cx,cy,cx+r,cy);x.quadraticCurveTo(cx,cy,cx,cy+r);x.quadraticCurveTo(cx,cy,cx-r,cy);x.quadraticCurveTo(cx,cy,cx,cy-r);x.fillStyle='#c9a24b';x.fill()};
+x.strokeStyle=css('--ac');x.lineWidth=5;x.beginPath();x.moveTo(290,400);x.lineTo(290,250);x.arc(540,250,250,Math.PI,0);x.lineTo(790,400);x.stroke();
+x.strokeStyle='#c9a24b';x.lineWidth=3;x.setLineDash([2,12]);x.beginPath();x.moveTo(330,400);x.lineTo(330,250);x.arc(540,250,210,Math.PI,0);x.lineTo(750,400);x.stroke();x.setLineDash([]);
+x.beginPath();x.arc(540,150,52,0,7);x.fillStyle='#c9a24b';x.fill();x.beginPath();x.arc(568,138,46,0,7);x.fillStyle=css('--bg');x.fill();
+flor(150,180,44);flor(930,180,44);flor(210,300,30);flor(870,300,30);estrella(660,110,22);estrella(420,90,15);estrella(120,90,16);estrella(960,90,16);x.textAlign='center';x.textBaseline='middle';x.fillStyle=css('--ac');x.font='bold 110px Georgia';x.fillText('2027',540,230);x.font='italic 54px Georgia';x.fillText(db.palabra,540,330,1000);
 const n=db.fotos.length,cols=n<4?1:n<11?2:n<19?3:4,rows=Math.ceil(n/cols),w=(1020-(cols-1)*14)/cols,h=(1440-(rows-1)*14)/rows;
 for(let i=0;i<n;i++){const f=db.fotos[i],px=30+(i%cols)*(w+14),py=420+Math.floor(i/cols)*(h+14);
 if(f.img){const im=await load(f.img),k=Math.max(w/im.width,h/im.height);x.drawImage(im,(im.width-w/k)/2,(im.height-h/k)/2,w/k,h/k,px,py,w,h)}else{x.fillStyle=css('--soft');x.fillRect(px,py,w,h);x.fillStyle=css('--ink');const size=Math.min(44,w/9);x.font=size+'px Georgia';const lines=[''];for(const word of f.frase.split(' ')){const t=(lines.at(-1)+' '+word).trim();if(x.measureText(t).width>w-30&&lines.at(-1))lines.push(word);else lines[lines.length-1]=t}lines.forEach((t,j)=>x.fillText(t,px+w/2,py+h/2+(j-(lines.length-1)/2)*size*1.2,w-20))}}
 c.toBlob(async b=>{const file=new File([b],'mi-vision-2027.png',{type:'image/png'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}el('a',{href:URL.createObjectURL(b),download:file.name}).click()})}
 const bar=(v,max)=>el('progress',{value:v,max:max||1});
 function goal(m){const steps=(m.pasos||'').split('\n').map(s=>s.trim()).filter(Boolean),ok=(m.hechos||[]).filter(s=>steps.includes(s));
-return card(el('small',{textContent:m.area+' · T'+m.trim+(m.fecha?' · '+m.fecha.split('-').reverse().join('/'):'')}),el('h3',{textContent:(m.lograda?'🏆 ':'')+m.desc}),el('p',{textContent:m.porque||''}),
+return card(el('small',{textContent:m.area+' · T'+m.trim+(m.fecha?' · '+m.fecha.split('-').reverse().join('/'):'')}),el('h3',{textContent:(m.lograda?'':'')+m.desc}),el('p',{textContent:m.porque||''}),
 ...steps.map(s=>{const c=el('input',{type:'checkbox',checked:ok.includes(s),onchange:()=>{m.hechos=c.checked?[...ok,s]:ok.filter(y=>y!==s);done()}});return el('label',{className:'chk'},c,s)}),
 bar(m.lograda?1:ok.length,m.lograda?1:steps.length),...(+m.costo?[el('div',{textContent:'Ahorro: '+money(m.ahorrado)+' de '+money(m.costo)}),bar(+m.ahorrado,+m.costo)]:[]),
 acts(btn(m.lograda?'Volver a metas':'¡Lo logré!',()=>{m.lograda=!m.lograda;done()},'pri'),btn('Editar',()=>form('metas',m)),btn('Borrar',()=>remove('metas',m))))}
 function habit(h){const days=new Set(h.dias||[]),d=new Date(),today=iso(d);d.setHours(12);if(!days.has(today))d.setDate(d.getDate()-1);let n=0;while(days.has(iso(d))){n++;d.setDate(d.getDate()-1)}
 const week=[6,5,4,3,2,1,0].map(i=>{const x=new Date();x.setDate(x.getDate()-i);return days.has(iso(x))?'●':'○'}).join(' ');
-return card(h3(h.desc),el('div',{textContent:h.area+' · Racha: '+n+(n===1?' día':' días')}),el('div',{className:'week',textContent:week}),acts(btn(days.has(today)?'✓ Hecho hoy':'Marcar hoy',()=>{days.has(today)?days.delete(today):days.add(today);h.dias=[...days];done()},days.has(today)?'':'pri'),btn('Editar',()=>form('habitos',h)),btn('Borrar',()=>remove('habitos',h))))}
+const sem=[...Array(7)].filter((_,i)=>{const x=new Date();x.setDate(x.getDate()-i);return days.has(iso(x))}).length,mes30=[...Array(30)].filter((_,i)=>{const x=new Date();x.setDate(x.getDate()-i);return days.has(iso(x))}).length;return card(h3(h.desc),el('div',{textContent:(h.tipo||h.area)+' · Racha: '+n+(n===1?' día':' días')+' · Semana: '+sem+(h.metaSem?'/'+h.metaSem:'')+' · Constancia 30 días: '+Math.round(mes30/30*100)+'%'}),el('div',{className:'week',textContent:week}),bar(sem,+h.metaSem||7),acts(btn(days.has(today)?' Hecho hoy':'Marcar hoy',()=>{days.has(today)?days.delete(today):days.add(today);h.dias=[...days];done()},days.has(today)?'':'pri'),btn('Editar',()=>form('habitos',h)),btn('Borrar',()=>remove('habitos',h))))}
 function plan(){const word=el('input',{value:db.palabra,maxLength:30,onchange:()=>{db.palabra=word.value.trim();save()}});
 return [card(el('label',{},'Mi palabra del año',word)),card(h3('Mis 3 prioridades del mes'),...[0,1,2].map(i=>{const p=el('input',{value:db.prio[i]||'',placeholder:'Prioridad '+(i+1),onchange:()=>{db.prio[i]=p.value;save()}});return el('label',{},p)})),
-...[1,2,3,4].map(q=>{const list=db.metas.filter(m=>+m.trim===q);return card(h3('Trimestre '+q),el('p',{textContent:list.map(m=>(m.lograda?'🏆 ':'• ')+m.desc).join('\n')||'Aún sin metas'}))})]}
+...[1,2,3,4].map(q=>{const list=db.metas.filter(m=>+m.trim===q);return card(h3('Trimestre '+q),el('p',{textContent:list.map(m=>(m.lograda?'· ':'• ')+m.desc).join('\n')||'Aún sin metas'}))})]}
+
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c,12)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmtD=d=>d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+const diasHasta=d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()))/864e5);
+function cicloCalc(){const c=db.ciclo,u=pd(c.ultima);if(!u)return null;const L=Math.min(45,Math.max(21,+c.ciclo||28)),P=Math.min(10,Math.max(2,+c.periodo||5));let next=addD(u,L);while(diasHasta(next)<0)next=addD(next,L);const ovu=addD(next,-14);return{L,P,next,ovu,ferIni:addD(ovu,-5),ferFin:addD(ovu,1),diaCiclo:((diasHasta(u)*-1)%L)+1}}
+function icsDate(d,h=9){return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(h).padStart(2,'0')+'0000'}
+function descargarICS(nombre,eventos){const esc=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AppIA//Mi Ano Sonado//ES',...eventos.flatMap((e,i)=>['BEGIN:VEVENT','UID:'+Date.now()+'-'+i+'@appia','DTSTAMP:'+icsDate(new Date()),'DTSTART:'+icsDate(e.fecha,e.hora??9),'DTEND:'+icsDate(e.fecha,(e.hora??9)+1),'SUMMARY:'+esc(e.titulo),'DESCRIPTION:'+esc(e.nota||''),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+esc(e.titulo),'END:VALARM','END:VEVENT']),'END:VCALENDAR'].join('\r\n');el('a',{href:URL.createObjectURL(new Blob([txt],{type:'text/calendar'})),download:nombre}).click()}
+function googleLink(titulo,fecha,nota=''){const f=icsDate(fecha,9),g=icsDate(fecha,10);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(titulo)+'&dates='+f+'/'+g+'&details='+encodeURIComponent(nota)}
+function inicio(){const c=db.ciclo,calc=cicloCalc(),hoy=iso(new Date());
+const fUlt=el('input',{type:'date',value:c.ultima||''}),fCiclo=el('input',{type:'number',min:21,max:45,value:c.ciclo}),fPer=el('input',{type:'number',min:2,max:10,value:c.periodo});
+const guardarCiclo=btn('Guardar mi ciclo',()=>{db.ciclo={ultima:fUlt.value,ciclo:Math.min(45,Math.max(21,+fCiclo.value||28)),periodo:Math.min(10,Math.max(2,+fPer.value||5))};done()},'pri');
+let cicloCard;
+if(!calc){cicloCard=card(h3('Mi calendario menstrual'),el('p',{textContent:'Cuéntame tu última regla y calculo tu próximo periodo, tu ventana fértil y tu ovulación.'}),el('label',{},'Primer día de mi última regla',fUlt),el('label',{},'Duración de mi ciclo (días)',fCiclo),el('label',{},'Duración de mi periodo (días)',fPer),acts(guardarCiclo))}
+else{const avisos=[];const dp=diasHasta(calc.next),dov=diasHasta(calc.ovu);
+if(dp===0)avisos.push('Hoy llega tu periodo. Cuídate, Guapi.');else if(dp>0&&dp<=3)avisos.push('Tu periodo llega en '+dp+(dp===1?' día':' días')+'.');
+if(dov===0)avisos.push('Hoy es tu ovulación estimada.');else if(diasHasta(calc.ferIni)<=0&&diasHasta(calc.ferFin)>=0)avisos.push(' Estás en tu ventana fértil.');
+const eventos=[];for(let i=0;i<6;i++){const per=addD(calc.next,i*calc.L);eventos.push({titulo:'Mi periodo',fecha:per,nota:'Mi Año Soñado · AppIA - 2026'});eventos.push({titulo:'Ovulación estimada',fecha:addD(per,-14),nota:'Ventana fértil: 5 días antes y 1 después. Estimación, no método anticonceptivo.'})}
+cicloCard=card(h3('Mi calendario menstrual'),
+...avisos.map(a=>el('p',{textContent:a})),
+el('p',{textContent:'Día '+calc.diaCiclo+' de tu ciclo\n Próximo periodo: '+fmtD(calc.next)+' ('+calc.P+' días)\n Ventana fértil: '+fmtD(calc.ferIni)+' al '+fmtD(calc.ferFin)+'\nOvulación estimada: '+fmtD(calc.ovu)}),
+el('label',{},'Primer día de mi última regla',fUlt),el('label',{},'Duración de mi ciclo (días)',fCiclo),el('label',{},'Duración de mi periodo (días)',fPer),acts(guardarCiclo),
+acts(btn('Avisos al teléfono (.ics)',()=>descargarICS('mi-ciclo.ics',eventos)),btn('Google: periodo',()=>window.open(googleLink('Mi periodo',calc.next),'_blank')),btn('Google: ovulación',()=>window.open(googleLink('Ovulación estimada',calc.ovu),'_blank'))),
+el('small',{textContent:'Es una estimación según tu ciclo; no es método anticonceptivo ni sustituye consejo médico.'}))}
+// calendario mes
+const y=calMes.getFullYear(),mo=calMes.getMonth(),primero=new Date(y,mo,1),diasMes=new Date(y,mo+1,0).getDate(),offset=(primero.getDay()+6)%7;
+const marca=d=>{if(!calc)return'';const t=iso(d);for(let i=-1;i<3;i++){const per=addD(calc.next,i*calc.L);for(let j=0;j<calc.P;j++)if(iso(addD(per,j))===t)return'per';const ov=addD(per,-14);if(iso(ov)===t)return'ovu';for(let j=-5;j<=1;j++)if(iso(addD(ov,j))===t)return'fer'}return''};
+const celdas=['L','M','M','J','V','S','D'].map(x=>el('b',{textContent:x}));
+for(let i=0;i<offset;i++)celdas.push(el('span',{}));
+for(let d=1;d<=diasMes;d++){const fecha=new Date(y,mo,d,12);celdas.push(el('span',{className:(marca(fecha)+' '+(iso(fecha)===hoy?'hoy':'')).trim(),textContent:d}))}
+const calCard=card(h3(''+calMes.toLocaleDateString('es-MX',{month:'long',year:'numeric'})),acts(btn('‹ Mes anterior',()=>{calMes.setMonth(calMes.getMonth()-1);render()}),btn('Hoy',()=>{calMes=new Date();calMes.setDate(1);render()}),btn('Mes siguiente ›',()=>{calMes.setMonth(calMes.getMonth()+1);render()})),el('div',{className:'cal'},...celdas),el('div',{className:'leg'},el('span',{textContent:'Periodo'}),el('span',{textContent:' Fértil'}),el('span',{textContent:'Ovulación'})));
+// registro menstrual
+const rFec=el('input',{type:'date',value:hoy}),rAnimo=el('select',{},...['Feliz','Tranquila','Sensible','Irritable','Triste','Ansiosa'].map(x=>new Option(x,x))),rDolor=el('input',{type:'number',min:0,max:10,value:0}),rEnergia=el('input',{type:'number',min:1,max:10,value:5}),rFlujo=el('select',{},...['','Ligero','Moderado','Abundante','Manchado'].map(x=>new Option(x||'Sin registro',x)));
+const rSint=SINTOMAS.map(t=>{const c=el('input',{type:'checkbox'});return[t,c,el('label',{className:'chk'},c,t)]});
+const regCard=card(h3('Registro de hoy'),el('label',{},'Fecha',rFec),el('div',{},...rSint.map(x=>x[2])),el('label',{},'Estado de ánimo',rAnimo),el('label',{},'Dolor (0-10)',rDolor),el('label',{},'Energía (1-10)',rEnergia),el('label',{},'Flujo (opcional)',rFlujo),acts(btn('Guardar registro',()=>{db.ciclo.registros=db.ciclo.registros.filter(r=>r.fecha!==rFec.value);db.ciclo.registros.push({id:id(),fecha:rFec.value,sintomas:rSint.filter(x=>x[1].checked).map(x=>x[0]),animo:rAnimo.value,dolor:+rDolor.value||0,energia:+rEnergia.value||5,flujo:rFlujo.value});db.ciclo.registros.sort((a,b)=>a.fecha.localeCompare(b.fecha));done()},'pri')),
+h3('Historial de ciclos'),...(db.ciclo.registros.length?[...db.ciclo.registros].reverse().slice(0,14).map(r=>el('p',{textContent:r.fecha.split('-').reverse().join('/')+' · '+r.animo+' · Dolor '+r.dolor+'/10 · Energía '+r.energia+'/10'+(r.flujo?' · Flujo '+r.flujo:'')+(r.sintomas?.length?'\n'+r.sintomas.join(', '):'')})):[el('p',{textContent:'Aún sin registros.'})]),
+el('small',{textContent:'Las predicciones son estimaciones según tu ciclo y no sirven como método anticonceptivo.'}));
+// agenda
+const aTit=el('input',{placeholder:'Ej. Cita, cumpleaños, pago…'}),aFec=el('input',{type:'date',value:hoy}),aHora=el('input',{type:'time',value:'09:00'}),aNota=el('input',{placeholder:'Nota (opcional)'});
+const prox=[...db.agenda].sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
+const agendaCard=card(h3('Mi agenda'),el('label',{},'Qué',aTit),el('label',{},'Fecha',aFec),el('label',{},'Hora',aHora),el('label',{},'Nota',aNota),acts(btn('+ Agregar a mi agenda',()=>{if(!aTit.value.trim()||!aFec.value)return alert('Escribe qué y cuándo.');db.agenda.push({id:id(),titulo:aTit.value.trim(),fecha:aFec.value,hora:aHora.value||'09:00',nota:aNota.value.trim()});done()},'pri')),
+...(prox.length?prox.map(e=>{const f=pd(e.fecha),h=+((e.hora||'09:00').split(':')[0]);return card(el('small',{textContent:fmtD(f)+' · '+(e.hora||'')+(diasHasta(f)===0?' · ¡Hoy!':diasHasta(f)===1?' · Mañana':'')}),h3(e.titulo),el('p',{textContent:e.nota||''}),acts(btn('Al teléfono (.ics)',()=>descargarICS('mi-agenda.ics',[{titulo:e.titulo,fecha:f,hora:h,nota:e.nota}])),btn('Google Calendar',()=>window.open(googleLink(e.titulo,f,e.nota),'_blank')),btn('Borrar',()=>remove('agenda',e))))}):[el('p',{textContent:'Tu agenda está libre. Agrega tu primer plan.'})]));
+return [card(el('div',{className:'word',textContent:db.palabra||'Mi Año Soñado'}),el('p',{textContent:new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})})),cicloCard,calCard,regCard,agendaCard]}
+
 const add=(k,t)=>btn(t,()=>form(k,{}),'pri');
-const VIEWS={tablero:['🌸','Tablero',board],metas:['🎯','Metas',()=>[add('metas','+ Meta'),...db.metas.filter(m=>!m.lograda).map(goal)]],habitos:['✅','Hábitos',()=>[add('habitos','+ Hábito'),...db.habitos.map(habit)]],plan:['🗓️','Plan',plan],
-diario:['📝','Diario',()=>[add('diario','+ Escribir'),...[...db.diario].reverse().map(r=>card(el('small',{textContent:r.tipo+' · '+r.fecha.split('-').reverse().join('/')}),h3(r.desc),el('p',{textContent:r.notas||''}),acts(btn('Editar',()=>form('diario',r)),btn('Borrar',()=>remove('diario',r)))))]],
-logros:['🏆','Logros',()=>{const l=db.metas.filter(m=>m.lograda);return l.length?l.map(goal):[card('Aquí brillarán las metas que cumplas ✨')]}]};
-function settings(){const name=el('input',{value:db.nombre,maxLength:30}),theme=el('select',{},...[['','Rosa palo'],['lila','Lila'],['durazno','Durazno'],['salvia','Salvia']].map(([v,t])=>new Option(t,v)));theme.value=db.tema;
+function finanzas(){return[card(el('p',{textContent:'Solo tus metas de ahorro, compras y viajes. Tu control de gastos vive en Mi Gastito.'})),add('finanzas','+ Meta financiera'),...db.finanzas.map(f=>{const ap=f.aportaciones||[],tot=ap.reduce((a,x)=>a+ +x.monto,0);return card(el('small',{textContent:f.tipo+(f.fecha?' · '+f.fecha.split('-').reverse().join('/'):'')}),h3((tot>=+f.objetivo&&+f.objetivo?'':'')+f.desc),el('div',{textContent:money(tot)+' de '+money(f.objetivo)}),bar(tot,+f.objetivo||1),el('p',{textContent:ap.map(x=>x.fecha.split('-').reverse().join('/')+': '+money(x.monto)).join('\n')}),acts(btn('+ Aportación',()=>{const m=prompt('¿Cuánto aportaste? ($)');if(m&&+m>0){f.aportaciones=[...ap,{fecha:iso(new Date()),monto:+m}];done()}},'pri'),btn('Editar',()=>form('finanzas',f)),btn('Borrar',()=>remove('finanzas',f))))})]}
+function bienestar(){return[add('bienestar','+ Registro de hoy'),...[...db.bienestar].reverse().map(r=>card(el('small',{textContent:(r.fecha||'').split('-').reverse().join('/')+' · '+r.emocion+' · Energía '+r.energia+'/10 · Sueño '+r.sueno}),h3(r.desc),el('p',{textContent:[' '+ (r.gratitud||''),' '+(r.momento||''),' '+(r.autocuidado||'')].join('\n')}),acts(btn('Editar',()=>form('bienestar',r)),btn('Borrar',()=>remove('bienestar',r)))))]}
+function experiencias(){return[add('experiencias','+ Experiencia'),...db.experiencias.map(r=>card(el('small',{textContent:r.tipo+(r.fecha?' · '+r.fecha.split('-').reverse().join('/'):'')}),h3((r.cumplida?'':'')+r.desc),acts(btn(r.cumplida?'Volver a pendientes':'¡La viví!',()=>{r.cumplida=!r.cumplida;r.cumplidaEn=r.cumplida?iso(new Date()):'';done()},'pri'),btn('Editar',()=>form('experiencias',r)),btn('Borrar',()=>remove('experiencias',r)))))]}
+function crecimiento(){return[add('crecimiento','+ Crecimiento'),...db.crecimiento.map(r=>card(el('small',{textContent:r.tipo+' · '+r.estado}),h3((r.estado==='Terminado'?'':'')+r.desc),el('p',{textContent:r.notas||''}),acts(btn('Editar',()=>form('crecimiento',r)),btn('Borrar',()=>remove('crecimiento',r)))))]}
+let mesSel=iso(new Date()).slice(0,7);
+function mensual(){const m=db.meses[mesSel]||(db.meses[mesSel]={objetivos:'',prioridades:'',fechas:'',pendientes:'',revision:'',cierre:''});
+const sel=el('input',{type:'month',value:mesSel,onchange:()=>{mesSel=sel.value;render()}});
+const campo=(k,l)=>{const t=el('textarea',{rows:3,value:m[k]||'',onchange:()=>{m[k]=t.value;save()}});return el('label',{},l,t)};
+return[card(h3('Mi planificación mensual'),el('label',{},'Mes',sel),campo('objetivos','Objetivos del mes'),campo('prioridades','Prioridades'),campo('fechas','Fechas importantes'),campo('pendientes','Pendientes'),campo('revision','Revisión de avances'),campo('cierre','Cierre mensual'))]}
+function retro(){const hechas=db.metas.filter(m=>m.lograda),pend=db.metas.filter(m=>!m.lograda),exp=db.experiencias.filter(e=>e.cumplida),carta=el('textarea',{rows:8,value:db.carta,placeholder:'Querida yo del próximo año…',onchange:()=>{db.carta=carta.value;save()}});
+return[card(h3('Mi año en retrospectiva'),el('p',{textContent:'Metas cumplidas: '+hechas.length+'\n⏳ Metas pendientes: '+pend.length+'\n Experiencias vividas: '+exp.length+'\nSueños del tablero cumplidos: '+db.fotos.filter(f=>f.cumplido).length+'\nEntradas de diario: '+db.diario.length+'\nRegistros de bienestar: '+db.bienestar.length}),bar(hechas.length,db.metas.length||1)),
+card(h3('Logros personales'),el('p',{textContent:[...hechas.map(m=>'· '+m.desc),...exp.map(e=>' '+e.desc)].join('\n')||'Aquí brillarán tus logros.'})),
+card(h3('Fotografías del año'),el('div',{className:'board'},...db.fotos.filter(f=>f.img).map(f=>el('figure',{},el('img',{src:f.img,alt:f.area}),el('figcaption',{},f.area))))),
+card(h3('Carta para mi yo del próximo año'),carta,acts(btn('Guardar carta',()=>{db.carta=carta.value;done()},'pri')))]}
+function diarioView(){return[add('diario','+ Escribir'),...[...db.diario].reverse().map(r=>{const file=el('input',{type:'file',accept:'image/*',hidden:true,onchange:async()=>{const url=URL.createObjectURL(file.files[0]);try{const im=await load(url),k=Math.min(1,600/Math.max(im.width,im.height)),c=el('canvas',{width:im.width*k,height:im.height*k});c.getContext('2d').drawImage(im,0,0,c.width,c.height);r.foto=c.toDataURL('image/jpeg',.75);done()}catch{alert('No pude abrir esa imagen.')}URL.revokeObjectURL(url)}});
+return card(el('small',{textContent:r.tipo+' · '+(r.fecha||'').split('-').reverse().join('/')}),h3(r.desc),r.foto?el('img',{src:r.foto,style:'width:100%;border-radius:14px'}):'',el('p',{textContent:[r.notas||'',r.aprendi?'Aprendí: '+r.aprendi:'',r.cambiar?'Quiero cambiar: '+r.cambiar:''].filter(Boolean).join('\n')}),file,acts(btn('Foto',()=>file.click()),btn('Editar',()=>form('diario',r)),btn('Borrar',()=>remove('diario',r))))})]}
+const VIEWS={inicio:['inicio','Inicio',inicio],tablero:['tablero','Tablero',board],metas:['metas','Metas',()=>[add('metas','+ Meta'),...db.metas.filter(m=>!m.lograda).map(goal)]],habitos:['habitos','Hábitos',()=>[add('habitos','+ Hábito'),...db.habitos.map(habit)]],plan:['plan','Plan',plan],
+finanzas:['finanzas','Finanzas',finanzas],bienestar:['bienestar','Bienestar',bienestar],experiencias:['experiencias','Experiencias',experiencias],crecimiento:['crecimiento','Crecimiento',crecimiento],diario:['diario','Diario',diarioView],mensual:['mensual','Mes',mensual],retro:['retro','Retrospectiva',retro],
+logros:['logros','Logros',()=>{const l=db.metas.filter(m=>m.lograda);return l.length?l.map(goal):[card('Aquí brillarán las metas que cumplas.')]}]};
+
+function traeAno(){const items=[['tablero','Tablero de sueños','Fotos, frases y sueños cumplidos'],['inicio','Calendario menstrual','Periodo, ovulación y avisos'],['habitos','Hábitos','Rachas y constancia'],['finanzas','Metas financieras','Ahorro con barra de progreso'],['bienestar','Bienestar','Emociones, sueño y gratitud'],['experiencias','Experiencias','Lugares, libros y retos'],['crecimiento','Crecimiento','Cursos y aprendizajes'],['diario','Diario','Recuerdos con fotos'],['mensual','Planificación mensual','Prioridades y cierre del mes'],['retro','Retrospectiva','Tu año y carta para ti'],['inicio','Agenda femenina','Tus planes y fechas'],['yo','Respaldo en la nube','Todo en tu cuenta']];
+return el('section',{className:'trae'},h3('Esto trae Mi Año Soñado'),el('div',{className:'traeGrid'},...items.map(([ico,titulo,desc])=>{const i=el('span',{className:'ico'});i.innerHTML=ICONS[ico]||'';return el('div',{className:'traeCard'},i,el('b',{textContent:titulo}),el('span',{textContent:desc}))})))}
+function authView(){const email=el('input',{type:'email',placeholder:'correo@ejemplo.com',required:true,autocomplete:'email'});const pass=el('input',{type:'password',placeholder:'Contraseña (mín. 6 caracteres)',required:true,minLength:6,autocomplete:authMode==='login'?'current-password':'new-password'});const msg=el('p',{className:'msg',role:'status'});const submit=el('button',{className:'pri',type:'submit',textContent:authMode==='login'?'Entrar':'Crear cuenta'});const toggle=btn(authMode==='login'?'¿No tienes cuenta? Regístrate':'Ya tengo cuenta',()=>{authMode=authMode==='login'?'signup':'login';render()});
+const fm=el('form',{onsubmit:async e=>{e.preventDefault();msg.textContent='';if(!sb){msg.textContent='No se pudo cargar el inicio de sesión. Revisa tu conexión y recarga.';return}submit.disabled=true;try{if(authMode==='login'){const {error}=await sb.auth.signInWithPassword({email:email.value.trim(),password:pass.value});if(error)throw error}else{const {data,error}=await sb.auth.signUp({email:email.value.trim(),password:pass.value});if(error)throw error;if(!data.session)msg.textContent='Cuenta creada. Revisa tu correo para confirmarla y luego entra.'}}catch(err){console.warn('Acceso:',err?.message||err);msg.textContent=sbError(err)}submit.disabled=false}},h3(authMode==='login'?'Iniciar sesión':'Crear cuenta nueva'),el('label',{},'Correo',email),el('label',{},'Contraseña',pass),acts(submit,toggle),msg);
+return [card(fm),traeAno()]}
+async function enterSession(user){sessionUser=user;authChecked=true;if(user&&pulledFor!==user.id){pulledFor=user.id;await pullCloud()}if(!user)pulledFor=null;render()}
+function settings(){const name=el('input',{value:db.nombre,maxLength:30}),theme=el('select',{},...TEMAS.map(([v,t])=>[v,t]).map(([v,t])=>new Option(t,v)));theme.value=db.tema;
 const file=el('input',{type:'file',accept:'.json',onchange:async()=>{try{const o=JSON.parse(await file.files[0].text());if(!valid(o))throw 0;if(confirm('Esto reemplaza todos tus datos. ¿Continuar?')){db=o;locked=false;$('#d').close();done()}}catch{alert('Ese archivo no es un respaldo válido.')}}});
-open(el('label',{},'Tu nombre',name),el('label',{},'Color',theme),acts(btn('Guardar',()=>{db.nombre=name.value.trim();db.tema=theme.value;$('#d').close();done()},'pri'),btn('Descargar respaldo',()=>el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'})),download:'mi-ano-sonado.json'}).click())),el('label',{},'Restaurar respaldo',file))}
-function render(){document.documentElement.dataset.t=db.tema;$('#h').textContent=db.nombre?'El año de '+db.nombre:'Mi Año Soñado';
-$('#nav').replaceChildren(...[...Object.entries(VIEWS),['yo',['⚙️','Mi espacio']]].map(([k,[i,t]])=>{const b=btn('',()=>{if(k==='yo')return settings();view=k;render()});b.append(el('span',{textContent:i}),t);b.setAttribute('aria-current',k===view);return b}));
-$('#m').replaceChildren(...VIEWS[view][2]())}
+open(el('label',{},'Tu nombre',name),el('label',{},'Color',theme),acts(btn('Guardar',()=>{db.nombre=name.value.trim();applyTema(theme.value);$('#d').close();done()},'pri'),btn('Cerrar sesión',async()=>{$('#d').close();if(sb)await sb.auth.signOut()}),btn('Descargar respaldo',()=>el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'})),download:'mi-ano-sonado.json'}).click())),el('label',{},'Restaurar respaldo',file))}
+function render(){db.tema=normTema(db.tema);document.documentElement.dataset.t=db.tema;const tb=btn('',temaDialog);tb.innerHTML=ICONS.tema+'<span>Tema</span>';$('#temaBar').replaceChildren(tb);$('#h').innerHTML='<div class="hero">'+heroArt()+'<div class="titulo">'+(db.nombre?'El año de '+db.nombre:'Mi Año Soñado')+'</div><div class="sub">AppIA - 2026</div></div>';
+if(!authChecked){$('#nav').replaceChildren();$('#m').replaceChildren(card(h3('Cargando…')));return}
+if(!sessionUser){$('#nav').replaceChildren();$('#m').replaceChildren(...authView());return}
+$('#nav').replaceChildren(...[...Object.entries(VIEWS),['yo',['yo','Mi espacio']]].map(([k,[i,t]])=>{const b=btn('',()=>{if(k==='yo')return settings();view=k;render()});b.innerHTML=ICONS[i]+'<span>'+t+'</span>';b.setAttribute('aria-current',k===view);b.setAttribute('aria-label',t);return b}));
+$('#m').replaceChildren(banner(view),...VIEWS[view][2]())}
 render();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&sessionUser)pushCloud()});
+(async()=>{if(!sb){authChecked=true;render();return}const {data:{session}}=await sb.auth.getSession();await enterSession(session?.user||null);sb.auth.onAuthStateChange(async(_e,s)=>{await enterSession(s?.user||null)})})();
 </script></body></html>
