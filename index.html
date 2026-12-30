@@ -46,8 +46,11 @@ progress{width:100%;accent-color:var(--ac);height:14px}
 .board{columns:2;column-gap:10px}
 figure{break-inside:avoid;margin:0 0 10px;background:linear-gradient(160deg,#fff,var(--soft));border:1px solid var(--soft);border-radius:70px 70px 18px 18px;overflow:hidden;box-shadow:0 6px 18px #a84f6614}
 figure img{width:100%;display:block}figure p{font:italic 19px Georgia,serif;text-align:center;margin:0;padding:34px 12px;color:var(--ac)}
-figcaption{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 10px;font-size:12px}
-figcaption button{border:0;background:none;padding:6px}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 4px;padding:6px 10px;font-size:12px}
+figcaption .figArea{font-weight:600;color:var(--ac)}
+figcaption .figActs{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
+figcaption button{border:0;background:none;padding:6px 5px;font-size:12.5px;color:var(--ac);border-radius:999px}
+figcaption button:active{background:var(--soft)}
 dialog{width:min(500px,94vw);border:1px solid var(--soft);border-radius:26px;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px #43303a33}
 dialog::backdrop{background:#43303a55;backdrop-filter:blur(3px)}
 footer{text-align:center;font-size:12px;padding-bottom:80px;opacity:.8}
@@ -151,10 +154,39 @@ open(el('form',{onsubmit:e=>{e.preventDefault();const n={...r,id:r.id||id()};for
 const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 async function addPhoto(input,area){for(const file of input.files){if(db.fotos.length>=24){alert('Puedes tener hasta 24 fotos y frases.');break}
 const url=URL.createObjectURL(file);try{const im=await load(url),k=Math.min(1,600/Math.max(im.width,im.height)),c=el('canvas',{width:im.width*k,height:im.height*k});c.getContext('2d').drawImage(im,0,0,c.width,c.height);db.fotos.push({id:id()+Math.random(),area,img:c.toDataURL('image/jpeg',.75)});if(!save()){db.fotos.pop();break}}catch{alert('No pude abrir esa imagen.')}URL.revokeObjectURL(url)}render()}
+function editFoto(f){
+const sel=el('select',{},...AREAS.map(x=>new Option(x,x)));sel.value=AREAS.includes(f.area)?f.area:AREAS[0];
+const frase=f.img?null:el('textarea',{rows:3,maxLength:90,value:f.frase||''});
+const file=f.img?el('input',{type:'file',accept:'image/*'}):null;
+const formEl=el('form',{onsubmit:async e=>{e.preventDefault();
+if(frase&&!frase.value.trim()){alert('Escribe tu frase.');frase.focus();return}
+const old={area:f.area,frase:f.frase,img:f.img};
+f.area=sel.value;if(frase)f.frase=frase.value.trim().slice(0,90);
+if(file&&file.files&&file.files[0]){
+const url=URL.createObjectURL(file.files[0]);
+try{const im=await load(url),k=Math.min(1,600/Math.max(im.width,im.height)),c=el('canvas',{width:im.width*k,height:im.height*k});c.getContext('2d').drawImage(im,0,0,c.width,c.height);f.img=c.toDataURL('image/jpeg',.75)}
+catch{Object.assign(f,old);URL.revokeObjectURL(url);alert('No pude abrir esa imagen.');return}
+URL.revokeObjectURL(url)}
+$('#d').close();
+if(!save()){Object.assign(f,old);save()}
+render()}},
+h3('Editar tarjeta'),
+el('label',{},'Área',sel),
+frase?el('label',{},'Frase',frase):el('label',{},'Cambiar foto (opcional)',file),
+acts(el('button',{className:'pri',textContent:'Guardar'}),btn('Cancelar',()=>$('#d').close())));
+open(formEl)}
+function visionFigure(f,conCumplido=false){
+const acciones=[];
+if(conCumplido)acciones.push(btn(f.cumplido?'Desmarcar':'¡Cumplido!',()=>{f.cumplido=!f.cumplido;done()}));
+acciones.push(btn('Editar',()=>editFoto(f)),btn('Eliminar',()=>remove('fotos',f)));
+return el('figure',{},
+f.img?el('img',{src:f.img,alt:f.area||'Foto de mi vision board'}):el('p',{textContent:f.frase||''}),
+el('figcaption',{},el('span',{className:'figArea',textContent:f.area||''}),el('span',{className:'figActs'},...acciones)))}
+
 function board(){const sel=el('select',{},...AREAS.map(x=>new Option(x,x))),file=el('input',{type:'file',accept:'image/*',multiple:true,hidden:true,onchange:()=>addPhoto(file,sel.value)});
 return [card(el('div',{className:'word',textContent:db.palabra||'Mi palabra del año'}),acts(btn('Cambiar palabra',()=>{view='plan';render()}))),
 el('label',{},'Área',sel),file,acts(btn('+ Fotos',()=>file.click(),'pri'),btn('+ Frase',()=>{const t=prompt('Escribe tu frase');if(t?.trim()&&db.fotos.length<24){db.fotos.push({id:id(),area:sel.value,frase:t.trim().slice(0,90)});done()}}),btn('Guardar como imagen',wallpaper)),
-card(h3('Sueños cumplidos: '+db.fotos.filter(f=>f.cumplido).length+' de '+db.fotos.length),el('p',{textContent:AREAS.map(a=>a+': '+db.fotos.filter(f=>f.area===a).length).join(' · ')})),el('div',{className:'board'},...db.fotos.map(f=>el('figure',{},f.img?el('img',{src:f.img,alt:f.area}):el('p',{textContent:(f.cumplido?'':'')+f.frase}),el('figcaption',{},(f.cumplido?'':'')+f.area,btn(f.cumplido?'Desmarcar':'¡Cumplido!',()=>{f.cumplido=!f.cumplido;done()}),btn('',()=>remove('fotos',f))))))]}
+card(h3('Sueños cumplidos: '+db.fotos.filter(f=>f.cumplido).length+' de '+db.fotos.length),el('p',{textContent:AREAS.map(a=>a+': '+db.fotos.filter(f=>f.area===a).length).join(' · ')})),el('div',{className:'board'},...db.fotos.map(f=>visionFigure(f,true)))]}
 async function wallpaper(){if(!db.fotos.length)return alert('Agrega primero una foto o frase.');
 const c=el('canvas',{width:1080,height:1920}),x=c.getContext('2d'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 x.fillStyle=css('--bg');x.fillRect(0,0,1080,1920);
@@ -224,7 +256,7 @@ const aTit=el('input',{placeholder:'Ej. Cita, cumpleaños, pago…'}),aFec=el('i
 const prox=[...db.agenda].sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
 const agendaCard=card(h3('Mi agenda'),el('label',{},'Qué',aTit),el('label',{},'Fecha',aFec),el('label',{},'Hora',aHora),el('label',{},'Nota',aNota),acts(btn('+ Agregar a mi agenda',()=>{if(!aTit.value.trim()||!aFec.value)return alert('Escribe qué y cuándo.');db.agenda.push({id:id(),titulo:aTit.value.trim(),fecha:aFec.value,hora:aHora.value||'09:00',nota:aNota.value.trim()});done()},'pri')),
 ...(prox.length?prox.map(e=>{const f=pd(e.fecha),h=+((e.hora||'09:00').split(':')[0]);return card(el('small',{textContent:fmtD(f)+' · '+(e.hora||'')+(diasHasta(f)===0?' · ¡Hoy!':diasHasta(f)===1?' · Mañana':'')}),h3(e.titulo),el('p',{textContent:e.nota||''}),acts(btn('Al teléfono (.ics)',()=>descargarICS('mi-agenda.ics',[{titulo:e.titulo,fecha:f,hora:h,nota:e.nota}])),btn('Google Calendar',()=>window.open(googleLink(e.titulo,f,e.nota),'_blank')),btn('Borrar',()=>remove('agenda',e))))}):[el('p',{textContent:'Tu agenda está libre. Agrega tu primer plan.'})]));
-const visionCard=card(h3('Mi vision board'),db.fotos.length?el('div',{className:'board'},...db.fotos.map(f=>el('figure',{},f.img?el('img',{src:f.img,alt:f.area}):el('p',{textContent:f.frase}),el('figcaption',{},f.area)))):el('p',{textContent:'Aún no tienes fotos ni frases. Agrega las primeras en Tablero.'}),acts(btn('Editar mi tablero',()=>{view='tablero';render()},'pri'),btn('Guardar como imagen',wallpaper)));
+const visionCard=card(h3('Mi vision board'),db.fotos.length?el('div',{className:'board'},...db.fotos.map(f=>visionFigure(f))):el('p',{textContent:'Aún no tienes fotos ni frases. Agrega las primeras en Tablero.'}),acts(btn('Editar mi tablero',()=>{view='tablero';render()},'pri'),btn('Guardar como imagen',wallpaper)));
 return [card(el('div',{className:'word',textContent:db.palabra||'Mi Año Soñado'}),el('p',{textContent:new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})})),visionCard,agendaCard]}
 
 const add=(k,t)=>btn(t,()=>form(k,{}),'pri');
