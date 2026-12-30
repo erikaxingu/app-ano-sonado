@@ -1,0 +1,68 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="only light"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi Año Soñado"><title>Mi Año Soñado</title>
+<style>[hidden]{display:none!important}:root{--bg:#fdf6f5;--soft:#f8e1e4;--ac:#a84f66;--ink:#43303a}[data-t=lila]{--bg:#f9f7fe;--soft:#e9e1fa;--ac:#6f52ad}[data-t=durazno]{--bg:#fff8f3;--soft:#fde3d3;--ac:#a9502f}[data-t=salvia]{--bg:#f6f9f4;--soft:#dfebda;--ac:#4d704a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}header,h3,.word{font-family:Georgia,serif;color:var(--ac)}header{font-size:27px;text-align:center;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 4px}
+nav,main,footer{max-width:560px;margin:auto;padding:12px}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}nav span{display:block;font-size:22px}nav button{font-size:11.5px;padding:8px 2px}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--soft);border-radius:14px;padding:10px 12px}.pri,[aria-current=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+input:not([type=checkbox]),select,textarea{display:block;width:100%}label{display:block;margin:8px 0}.chk{display:flex;gap:8px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
+.card{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:14px;margin:10px 0;overflow-wrap:anywhere}p{white-space:pre-line}h3{margin:4px 0}.word{font-size:32px;text-align:center;font-style:italic}.acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+progress{width:100%;accent-color:var(--ac)}.week{color:var(--ac);font-size:20px}.board{columns:2;column-gap:10px}figure{break-inside:avoid;margin:0 0 10px;background:var(--soft);border-radius:16px;overflow:hidden}figure img{width:100%;display:block}figure p{font:italic 19px Georgia,serif;text-align:center;margin:0;padding:26px 10px}figcaption{display:flex;justify-content:space-between;align-items:center;padding:2px 10px;font-size:12px}figcaption button{border:0;background:none}
+dialog{width:min(500px,94vw);border:0;border-radius:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0006}footer{text-align:center;font-size:12px;padding-bottom:80px}</style></head><body><header id="h"></header><nav id="nav"></nav><main id="m"></main><footer>Tus datos se guardan solo en este dispositivo.<br>Creado por Erika Xingu · InterData.mx</footer><dialog id="d"></dialog><script>
+const $=s=>document.querySelector(s),KEY='vision_v1';
+const AREAS=['Salud','Amor','Familia','Dinero','Trabajo','Viajes','Crecimiento','Diversión'];
+const A=['area','Área',AREAS];
+const S={metas:[['desc','Mi meta'],A,['porque','¿Por qué es importante?','area'],['fecha','Fecha objetivo','date'],['trim','Trimestre',['1','2','3','4']],['pasos','Pasos (uno por línea)','area'],['costo','¿Cuánto cuesta? ($, opcional)','number'],['ahorrado','Ya ahorré ($)','number']],
+habitos:[['desc','Hábito'],A],
+diario:[['desc','Título'],['tipo','Tipo',['Gratitud','Logro','Revisión del mes','Pensamiento']],['fecha','Fecha','date'],['notas','Escribe','area']]};
+const empty=()=>({fotos:[],metas:[],habitos:[],diario:[],palabra:'',nombre:'',tema:'',prio:['','','']});
+const valid=o=>o&&['fotos','metas','habitos','diario','prio'].every(k=>Array.isArray(o[k]));
+let db,locked=false,view='tablero';
+try{const r=localStorage.getItem(KEY);db=r?JSON.parse(r):empty();if(!valid(db))throw 0}catch{db=empty();locked=true;alert('No se pudieron leer tus datos. No se guardará nada para no sobrescribirlos.')}
+function save(){if(locked)return true;try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch{alert('No hay más espacio. Borra alguna foto y descarga un respaldo.');return false}}
+function el(t,p={},...k){const e=Object.assign(document.createElement(t),p);e.append(...k);return e}
+const btn=(t,f,c='')=>el('button',{type:'button',textContent:t,onclick:f,className:c});
+const card=(...k)=>el('div',{className:'card'},...k),h3=t=>el('h3',{textContent:t}),acts=(...k)=>el('div',{className:'acts'},...k);
+const iso=d=>d.toLocaleDateString('sv'),id=()=>Date.now().toString(36),done=()=>{save();render()};
+const money=n=>Number(n||0).toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+const open=(...k)=>{$('#d').replaceChildren(...k);$('#d').showModal()};
+function remove(k,r){if(confirm('¿Borrar?')){db[k]=db[k].filter(x=>x!==r);done()}}
+function form(k,r){const inputs={};const fields=S[k].map(([f,l,t])=>{const i=Array.isArray(t)?el('select',{},...t.map(x=>new Option(x,x))):el(t==='area'?'textarea':'input');if(i.tagName==='INPUT'){i.type=t||'text';if(t==='number')i.min=0}if(i.tagName==='TEXTAREA')i.rows=4;
+if(r[f]!=null)i.value=r[f];else if(f==='fecha'&&k==='diario')i.value=iso(new Date());i.required=f==='desc';inputs[f]=i;return el('label',{},l,i)});
+open(el('form',{onsubmit:e=>{e.preventDefault();const n={...r,id:r.id||id()};for(const f in inputs)n[f]=inputs[f].value;const i=db[k].findIndex(x=>x.id===n.id);i<0?db[k].push(n):db[k][i]=n;$('#d').close();done()}},...fields,acts(el('button',{className:'pri',textContent:'Guardar'}),btn('Cancelar',()=>$('#d').close()))))}
+const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function addPhoto(input,area){for(const file of input.files){if(db.fotos.length>=24){alert('Puedes tener hasta 24 fotos y frases.');break}
+const url=URL.createObjectURL(file);try{const im=await load(url),k=Math.min(1,600/Math.max(im.width,im.height)),c=el('canvas',{width:im.width*k,height:im.height*k});c.getContext('2d').drawImage(im,0,0,c.width,c.height);db.fotos.push({id:id()+Math.random(),area,img:c.toDataURL('image/jpeg',.75)});if(!save()){db.fotos.pop();break}}catch{alert('No pude abrir esa imagen.')}URL.revokeObjectURL(url)}render()}
+function board(){const sel=el('select',{},...AREAS.map(x=>new Option(x,x))),file=el('input',{type:'file',accept:'image/*',multiple:true,hidden:true,onchange:()=>addPhoto(file,sel.value)});
+return [card(el('div',{className:'word',textContent:db.palabra||'Mi palabra del año'}),acts(btn('Cambiar palabra',()=>{view='plan';render()}))),
+el('label',{},'Área',sel),file,acts(btn('+ Fotos',()=>file.click(),'pri'),btn('+ Frase',()=>{const t=prompt('Escribe tu frase');if(t?.trim()&&db.fotos.length<24){db.fotos.push({id:id(),area:sel.value,frase:t.trim().slice(0,90)});done()}}),btn('Guardar como imagen',wallpaper)),
+el('div',{className:'board'},...db.fotos.map(f=>el('figure',{},f.img?el('img',{src:f.img,alt:f.area}):el('p',{textContent:f.frase}),el('figcaption',{},f.area,btn('✕',()=>remove('fotos',f))))))]}
+async function wallpaper(){if(!db.fotos.length)return alert('Agrega primero una foto o frase.');
+const c=el('canvas',{width:1080,height:1920}),x=c.getContext('2d'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+x.fillStyle=css('--bg');x.fillRect(0,0,1080,1920);x.textAlign='center';x.textBaseline='middle';x.fillStyle=css('--ac');x.font='bold 110px Georgia';x.fillText('2027',540,230);x.font='italic 54px Georgia';x.fillText(db.palabra,540,330,1000);
+const n=db.fotos.length,cols=n<4?1:n<11?2:n<19?3:4,rows=Math.ceil(n/cols),w=(1020-(cols-1)*14)/cols,h=(1440-(rows-1)*14)/rows;
+for(let i=0;i<n;i++){const f=db.fotos[i],px=30+(i%cols)*(w+14),py=420+Math.floor(i/cols)*(h+14);
+if(f.img){const im=await load(f.img),k=Math.max(w/im.width,h/im.height);x.drawImage(im,(im.width-w/k)/2,(im.height-h/k)/2,w/k,h/k,px,py,w,h)}else{x.fillStyle=css('--soft');x.fillRect(px,py,w,h);x.fillStyle=css('--ink');const size=Math.min(44,w/9);x.font=size+'px Georgia';const lines=[''];for(const word of f.frase.split(' ')){const t=(lines.at(-1)+' '+word).trim();if(x.measureText(t).width>w-30&&lines.at(-1))lines.push(word);else lines[lines.length-1]=t}lines.forEach((t,j)=>x.fillText(t,px+w/2,py+h/2+(j-(lines.length-1)/2)*size*1.2,w-20))}}
+c.toBlob(async b=>{const file=new File([b],'mi-vision-2027.png',{type:'image/png'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}el('a',{href:URL.createObjectURL(b),download:file.name}).click()})}
+const bar=(v,max)=>el('progress',{value:v,max:max||1});
+function goal(m){const steps=(m.pasos||'').split('\n').map(s=>s.trim()).filter(Boolean),ok=(m.hechos||[]).filter(s=>steps.includes(s));
+return card(el('small',{textContent:m.area+' · T'+m.trim+(m.fecha?' · '+m.fecha.split('-').reverse().join('/'):'')}),el('h3',{textContent:(m.lograda?'🏆 ':'')+m.desc}),el('p',{textContent:m.porque||''}),
+...steps.map(s=>{const c=el('input',{type:'checkbox',checked:ok.includes(s),onchange:()=>{m.hechos=c.checked?[...ok,s]:ok.filter(y=>y!==s);done()}});return el('label',{className:'chk'},c,s)}),
+bar(m.lograda?1:ok.length,m.lograda?1:steps.length),...(+m.costo?[el('div',{textContent:'Ahorro: '+money(m.ahorrado)+' de '+money(m.costo)}),bar(+m.ahorrado,+m.costo)]:[]),
+acts(btn(m.lograda?'Volver a metas':'¡Lo logré!',()=>{m.lograda=!m.lograda;done()},'pri'),btn('Editar',()=>form('metas',m)),btn('Borrar',()=>remove('metas',m))))}
+function habit(h){const days=new Set(h.dias||[]),d=new Date(),today=iso(d);d.setHours(12);if(!days.has(today))d.setDate(d.getDate()-1);let n=0;while(days.has(iso(d))){n++;d.setDate(d.getDate()-1)}
+const week=[6,5,4,3,2,1,0].map(i=>{const x=new Date();x.setDate(x.getDate()-i);return days.has(iso(x))?'●':'○'}).join(' ');
+return card(h3(h.desc),el('div',{textContent:h.area+' · Racha: '+n+(n===1?' día':' días')}),el('div',{className:'week',textContent:week}),acts(btn(days.has(today)?'✓ Hecho hoy':'Marcar hoy',()=>{days.has(today)?days.delete(today):days.add(today);h.dias=[...days];done()},days.has(today)?'':'pri'),btn('Editar',()=>form('habitos',h)),btn('Borrar',()=>remove('habitos',h))))}
+function plan(){const word=el('input',{value:db.palabra,maxLength:30,onchange:()=>{db.palabra=word.value.trim();save()}});
+return [card(el('label',{},'Mi palabra del año',word)),card(h3('Mis 3 prioridades del mes'),...[0,1,2].map(i=>{const p=el('input',{value:db.prio[i]||'',placeholder:'Prioridad '+(i+1),onchange:()=>{db.prio[i]=p.value;save()}});return el('label',{},p)})),
+...[1,2,3,4].map(q=>{const list=db.metas.filter(m=>+m.trim===q);return card(h3('Trimestre '+q),el('p',{textContent:list.map(m=>(m.lograda?'🏆 ':'• ')+m.desc).join('\n')||'Aún sin metas'}))})]}
+const add=(k,t)=>btn(t,()=>form(k,{}),'pri');
+const VIEWS={tablero:['🌸','Tablero',board],metas:['🎯','Metas',()=>[add('metas','+ Meta'),...db.metas.filter(m=>!m.lograda).map(goal)]],habitos:['✅','Hábitos',()=>[add('habitos','+ Hábito'),...db.habitos.map(habit)]],plan:['🗓️','Plan',plan],
+diario:['📝','Diario',()=>[add('diario','+ Escribir'),...[...db.diario].reverse().map(r=>card(el('small',{textContent:r.tipo+' · '+r.fecha.split('-').reverse().join('/')}),h3(r.desc),el('p',{textContent:r.notas||''}),acts(btn('Editar',()=>form('diario',r)),btn('Borrar',()=>remove('diario',r)))))]],
+logros:['🏆','Logros',()=>{const l=db.metas.filter(m=>m.lograda);return l.length?l.map(goal):[card('Aquí brillarán las metas que cumplas ✨')]}]};
+function settings(){const name=el('input',{value:db.nombre,maxLength:30}),theme=el('select',{},...[['','Rosa palo'],['lila','Lila'],['durazno','Durazno'],['salvia','Salvia']].map(([v,t])=>new Option(t,v)));theme.value=db.tema;
+const file=el('input',{type:'file',accept:'.json',onchange:async()=>{try{const o=JSON.parse(await file.files[0].text());if(!valid(o))throw 0;if(confirm('Esto reemplaza todos tus datos. ¿Continuar?')){db=o;locked=false;$('#d').close();done()}}catch{alert('Ese archivo no es un respaldo válido.')}}});
+open(el('label',{},'Tu nombre',name),el('label',{},'Color',theme),acts(btn('Guardar',()=>{db.nombre=name.value.trim();db.tema=theme.value;$('#d').close();done()},'pri'),btn('Descargar respaldo',()=>el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'})),download:'mi-ano-sonado.json'}).click())),el('label',{},'Restaurar respaldo',file))}
+function render(){document.documentElement.dataset.t=db.tema;$('#h').textContent=db.nombre?'El año de '+db.nombre:'Mi Año Soñado';
+$('#nav').replaceChildren(...[...Object.entries(VIEWS),['yo',['⚙️','Mi espacio']]].map(([k,[i,t]])=>{const b=btn('',()=>{if(k==='yo')return settings();view=k;render()});b.append(el('span',{textContent:i}),t);b.setAttribute('aria-current',k===view);return b}));
+$('#m').replaceChildren(...VIEWS[view][2]())}
+render();
+</script></body></html>
