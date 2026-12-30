@@ -25,7 +25,7 @@ nav button[aria-current=true]{background:linear-gradient(160deg,var(--ac),var(--
 nav button[aria-current=true] svg *{stroke:#fff!important;fill:none}
 nav button[aria-current=true] svg .fill{fill:#fff!important;stroke:none}
 button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--soft);border-radius:14px;padding:10px 12px}
-button{cursor:pointer}button:active{transform:scale(.98)}
+button{cursor:pointer}button:active{transform:scale(.98)}button:disabled,select:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .pri{background:linear-gradient(160deg,var(--ac),var(--ac));border-color:var(--ac);color:#fff;box-shadow:0 6px 16px #a84f6633}
 input:not([type=checkbox]),select,textarea{display:block;width:100%;background:#fffdfb}
 label{display:block;margin:8px 0}.chk{display:flex;gap:8px;align-items:center}input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
@@ -152,13 +152,17 @@ function form(k,r){const inputs={};const fields=S[k].map(([f,l,t])=>{const i=Arr
 if(r[f]!=null)i.value=r[f];else if(f==='fecha'&&k==='diario')i.value=iso(new Date());i.required=f==='desc';inputs[f]=i;return el('label',{},l,i)});
 open(el('form',{onsubmit:e=>{e.preventDefault();const n={...r,id:r.id||id()};for(const f in inputs)n[f]=inputs[f].value;const i=db[k].findIndex(x=>x.id===n.id);i<0?db[k].push(n):db[k][i]=n;$('#d').close();done()}},...fields,acts(el('button',{className:'pri',textContent:'Guardar'}),btn('Cancelar',()=>$('#d').close()))))}
 const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
-async function addPhoto(input,area){for(const file of input.files){if(db.fotos.length>=24){alert('Puedes tener hasta 24 fotos y frases.');break}
+const areaOcupada=(area,excepto=null)=>db.fotos.some(f=>f!==excepto&&f.area===area);
+function areaOptions(excepto=null){return AREAS.map(a=>{const ocupada=areaOcupada(a,excepto),o=new Option(ocupada?a+' (ya elegida)':a,a);o.disabled=ocupada;return o})}
+async function addPhoto(input,area){if(areaOcupada(area)){alert('Esa categoría ya tiene su foto en el vision board. Elige otra o edita la que ya tienes.');render();return}
+for(const file of [...input.files].slice(0,1)){if(db.fotos.length>=24){alert('Puedes tener hasta 24 fotos y frases.');break}
 const url=URL.createObjectURL(file);try{const im=await load(url),k=Math.min(1,600/Math.max(im.width,im.height)),c=el('canvas',{width:im.width*k,height:im.height*k});c.getContext('2d').drawImage(im,0,0,c.width,c.height);db.fotos.push({id:id()+Math.random(),area,img:c.toDataURL('image/jpeg',.75)});if(!save()){db.fotos.pop();break}}catch{alert('No pude abrir esa imagen.')}URL.revokeObjectURL(url)}render()}
 function editFoto(f){
-const sel=el('select',{},...AREAS.map(x=>new Option(x,x)));sel.value=AREAS.includes(f.area)?f.area:AREAS[0];
+const sel=el('select',{},...areaOptions(f));sel.value=AREAS.includes(f.area)?f.area:(AREAS.find(a=>!areaOcupada(a,f))||AREAS[0]);
 const frase=f.img?null:el('textarea',{rows:3,maxLength:90,value:f.frase||''});
 const file=f.img?el('input',{type:'file',accept:'image/*'}):null;
 const formEl=el('form',{onsubmit:async e=>{e.preventDefault();
+if(areaOcupada(sel.value,f)){alert('Esa categoría ya está elegida en tu vision board.');sel.focus();return}
 if(frase&&!frase.value.trim()){alert('Escribe tu frase.');frase.focus();return}
 const old={area:f.area,frase:f.frase,img:f.img};
 f.area=sel.value;if(frase)f.frase=frase.value.trim().slice(0,90);
@@ -183,9 +187,13 @@ return el('figure',{},
 f.img?el('img',{src:f.img,alt:f.area||'Foto de mi vision board'}):el('p',{textContent:f.frase||''}),
 el('figcaption',{},el('span',{className:'figArea',textContent:f.area||''}),el('span',{className:'figActs'},...acciones)))}
 
-function board(){const sel=el('select',{},...AREAS.map(x=>new Option(x,x))),file=el('input',{type:'file',accept:'image/*',multiple:true,hidden:true,onchange:()=>addPhoto(file,sel.value)});
+function board(){const disponibles=AREAS.filter(a=>!areaOcupada(a)),sel=el('select',{},...areaOptions()),file=el('input',{type:'file',accept:'image/*',hidden:true,onchange:()=>addPhoto(file,sel.value)});
+if(disponibles.length)sel.value=disponibles[0];else sel.disabled=true;
+const bFoto=btn('+ Foto',()=>{if(areaOcupada(sel.value)){alert('Esa categoría ya está elegida en tu vision board.');return}file.click()},'pri');
+const bFrase=btn('+ Frase',()=>{if(areaOcupada(sel.value)){alert('Esa categoría ya está elegida en tu vision board.');return}const t=prompt('Escribe tu frase');if(t?.trim()&&db.fotos.length<24){db.fotos.push({id:id(),area:sel.value,frase:t.trim().slice(0,90)});done()}});
+if(!disponibles.length){bFoto.disabled=true;bFrase.disabled=true}
 return [card(el('div',{className:'word',textContent:db.palabra||'Mi palabra del año'}),acts(btn('Cambiar palabra',()=>{view='plan';render()}))),
-el('label',{},'Área',sel),file,acts(btn('+ Fotos',()=>file.click(),'pri'),btn('+ Frase',()=>{const t=prompt('Escribe tu frase');if(t?.trim()&&db.fotos.length<24){db.fotos.push({id:id(),area:sel.value,frase:t.trim().slice(0,90)});done()}}),btn('Guardar como imagen',wallpaper)),
+el('label',{},'Área',sel),el('p',{textContent:disponibles.length?'Una foto por categoría: las ya elegidas aparecen deshabilitadas.':'Ya elegiste todas tus categorías. Edita o elimina una tarjeta para cambiarla.'}),file,acts(bFoto,bFrase,btn('Guardar como imagen',wallpaper)),
 card(h3('Sueños cumplidos: '+db.fotos.filter(f=>f.cumplido).length+' de '+db.fotos.length),el('p',{textContent:AREAS.map(a=>a+': '+db.fotos.filter(f=>f.area===a).length).join(' · ')})),el('div',{className:'board'},...db.fotos.map(f=>visionFigure(f,true)))]}
 async function wallpaper(){if(!db.fotos.length)return alert('Agrega primero una foto o frase.');
 const c=el('canvas',{width:1080,height:1920}),x=c.getContext('2d'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
