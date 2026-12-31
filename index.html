@@ -199,13 +199,14 @@ input:not([type=checkbox]),select,textarea{background:#fffef9}
 #asisBtn{outline:none;border:3px solid #fff;background:linear-gradient(155deg,#fff,var(--turq2));box-shadow:0 4px 0 var(--soft),0 12px 24px #26355d22}
 .barraFill{background:linear-gradient(90deg,var(--pink),var(--turq))}
 h3 .hicon{display:none}
+.ico-fino{width:1.1em;height:1.1em;display:inline-block;vertical-align:-.18em;flex:none}
 </style></head><body>
 <!-- AppIA: felicitación de festividad (día antes y día) -->
 <style>
 #appiaFestividad{position:relative;z-index:60;margin:calc(10px + env(safe-area-inset-top,0px)) auto 4px;width:min(680px,calc(100% - 24px));box-sizing:border-box;border-radius:22px;padding:18px 52px 18px 20px;color:#fffaf0;font-family:Georgia,'Times New Roman',serif;box-shadow:0 14px 34px rgba(43,7,20,.28);overflow:hidden;text-align:center}
 #appiaFestividad:before{content:"✦ ✧ ✦";position:absolute;inset:8px auto auto 14px;opacity:.75;font-size:13px;letter-spacing:6px}
 #appiaFestividad:after{content:"✦ ✧ ✦";position:absolute;inset:auto 14px 8px auto;opacity:.75;font-size:13px;letter-spacing:6px}
-#appiaFestividad .af-emoji{font-size:34px;line-height:1;display:block;margin-bottom:6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+#appiaFestividad .af-ico{font-size:34px;line-height:1;display:block;margin-bottom:6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
 #appiaFestividad .af-titulo{font-size:clamp(24px,6vw,34px);font-weight:700;line-height:1.12;margin:0}
 #appiaFestividad .af-texto{font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.45;margin:7px auto 0;max-width:520px}
 #appiaFestividad .af-cerrar{position:absolute;top:10px;right:10px;width:38px;height:38px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;cursor:pointer}
@@ -216,16 +217,18 @@ h3 .hicon{display:none}
 <script>
 (function(){
   var app="CumplIA";
+  var icoF=function(d){return '<svg class="ico-fino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
+  var iconos={sobre:icoF('<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="m4 8 8 5.5L20 8"/><path d="M12 15.8s-2-1.3-2-2.6c0-.8.6-1.3 1.2-1.3.4 0 .7.2.8.5.1-.3.4-.5.8-.5.6 0 1.2.5 1.2 1.3 0 1.3-2 2.6-2 2.6Z"/>'),corazon:icoF('<path d="M12 20.2S4.7 15.6 2.9 11C1.7 8.2 3.4 5 6.4 5c2.3 0 4.2 1.6 5.6 3.4C13.4 6.6 15.3 5 17.6 5c3 0 4.7 3.2 3.5 6-1.8 4.6-9.1 9.2-9.1 9.2Z"/>'),vela:icoF('<path d="M12 3c1.4 1.8 2 3 2 4.3a2 2 0 1 1-4 0C10 6 10.6 4.8 12 3Z"/><path d="M9 12h6v8H9zM6.5 20h11M12 10.5V12"/>'),arbol:icoF('<path d="M12 3.5 15.5 8h-2.3L17 13H7l3.8-5H8.5Z"/><path d="M12 13v6M8.5 19.5h7M12 3.5V2.2"/>'),copas:icoF('<path d="M5 3.5h5.5l-.7 4.8a2.2 2.2 0 0 1-4.1 0Z"/><path d="M7.7 10.6v7M5 20.5h5.4M13.5 3.5H19l-.7 4.8a2.2 2.2 0 0 1-4.1 0Z"/><path d="M16.2 10.6v7M13.5 20.5h5.4"/>'),fuegos:icoF('<circle cx="12" cy="12" r="1.7"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/>')};
   var hoy=new Date();
   var md=String(hoy.getMonth()+1).padStart(2,"0")+"-"+String(hoy.getDate()).padStart(2,"0");
   var fiestas={
-    "02-13":{id:"san-valentin",clase:"af-valentin",emoji:"💌",titulo:"Mañana es San Valentín",texto:"Que el amor —empezando por el tuyo— te encuentre en cada rincón. "+app+" te celebra hoy y mañana. 💖"},
-    "02-14":{id:"san-valentin",clase:"af-valentin",emoji:"💖",titulo:"¡Feliz San Valentín!",texto:"Hoy se celebra el amor en todas sus formas, y tú eres protagonista. Con cariño, "+app+"."},
-    "12-23":{id:"nochebuena",clase:"af-navidad",emoji:"🕯️",titulo:"Mañana es Nochebuena",texto:"Que tu casa se llene de luz, calma y las personas que amas. "+app+" te acompaña en la espera. ✨"},
-    "12-24":{id:"nochebuena",clase:"af-navidad",emoji:"🎄",titulo:"¡Feliz Nochebuena!",texto:"Que esta Navidad te abrace con paz, amor y momentos que se queden para siempre. Con cariño, "+app+"."},
-    "12-25":{id:"navidad",clase:"af-navidad",emoji:"🎄",titulo:"¡Feliz Navidad!",texto:"Que hoy sobren la calma, la risa y el amor en tu mesa. "+app+" te desea una Navidad hermosa. ✨"},
-    "12-31":{id:"ano-nuevo",clase:"af-ano",emoji:"🥂",titulo:"¡Feliz Año Nuevo!",texto:"Esta noche brindamos por todo lo que viene: salud, amor y sueños cumplidos. Gracias por estar en "+app+". ✨"},
-    "01-01":{id:"ano-nuevo",clase:"af-ano",emoji:"🎆",titulo:"¡Feliz Año Nuevo!",texto:"Un año nuevo para florecer a tu manera. "+app+" te acompaña desde el primer día. ✨"}
+    "02-13":{id:"san-valentin",clase:"af-valentin",icono:"sobre",titulo:"Mañana es San Valentín",texto:"Que el amor —empezando por el tuyo— te encuentre en cada rincón. "+app+" te celebra hoy y mañana."},
+    "02-14":{id:"san-valentin",clase:"af-valentin",icono:"corazon",titulo:"¡Feliz San Valentín!",texto:"Hoy se celebra el amor en todas sus formas, y tú eres protagonista. Con cariño, "+app+"."},
+    "12-23":{id:"nochebuena",clase:"af-navidad",icono:"vela",titulo:"Mañana es Nochebuena",texto:"Que tu casa se llene de luz, calma y las personas que amas. "+app+" te acompaña en la espera."},
+    "12-24":{id:"nochebuena",clase:"af-navidad",icono:"arbol",titulo:"¡Feliz Nochebuena!",texto:"Que esta Navidad te abrace con paz, amor y momentos que se queden para siempre. Con cariño, "+app+"."},
+    "12-25":{id:"navidad",clase:"af-navidad",icono:"arbol",titulo:"¡Feliz Navidad!",texto:"Que hoy sobren la calma, la risa y el amor en tu mesa. "+app+" te desea una Navidad hermosa."},
+    "12-31":{id:"ano-nuevo",clase:"af-ano",icono:"copas",titulo:"¡Feliz Año Nuevo!",texto:"Esta noche brindamos por todo lo que viene: salud, amor y sueños cumplidos. Gracias por estar en "+app+"."},
+    "01-01":{id:"ano-nuevo",clase:"af-ano",icono:"fuegos",titulo:"¡Feliz Año Nuevo!",texto:"Un año nuevo para florecer a tu manera. "+app+" te acompaña desde el primer día."}
   };
   var f=fiestas[md]; if(!f) return;
   var clave="appia-festividad-cerrada-"+hoy.getFullYear()+"-"+md+"-"+f.id;
@@ -234,7 +237,7 @@ h3 .hicon{display:none}
     if(document.getElementById("appiaFestividad")) return;
     var caja=document.createElement("section");
     caja.id="appiaFestividad"; caja.className=f.clase; caja.setAttribute("role","status");
-    caja.innerHTML='<button type="button" class="af-cerrar" aria-label="Cerrar felicitación">×</button><span class="af-emoji" aria-hidden="true">'+f.emoji+'</span><p class="af-titulo"></p><p class="af-texto"></p>';
+    caja.innerHTML='<button type="button" class="af-cerrar" aria-label="Cerrar felicitación">×</button><span class="af-ico" aria-hidden="true">'+(iconos[f.icono]||iconos.corazon)+'</span><p class="af-titulo"></p><p class="af-texto"></p>';
     caja.querySelector(".af-titulo").textContent=f.titulo;
     caja.querySelector(".af-texto").textContent=f.texto;
     caja.querySelector(".af-cerrar").addEventListener("click",function(){
@@ -280,11 +283,14 @@ async function pushCloud(){if(!sessionUser||!sb||locked)return;if(syncing){syncQ
 async function pullCloud(){if(!sessionUser||!sb)return;try{const {data,error}=await sb.from('ano_sonado_backups').select('payload').eq('user_id',sessionUser.id).maybeSingle();if(error)throw error;if(data&&valid(data.payload)){db=data.payload;locked=false;normalizeDb();try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}setSync('Guardado en la nube ✓')}else if(!locked){await pushCloud()}else setSync('Guardado en la nube ✓')}catch(err){console.warn('Descarga de respaldo:',err?.message||err);setSync('No se pudo bajar tu respaldo; se muestran los datos de este navegador.')}}
 function sbError(err){const m=(err?.message||'').toLowerCase();if(m.includes('invalid login'))return 'Correo o contraseña incorrectos.';if(m.includes('already registered')||m.includes('already exists'))return 'Ese correo ya tiene cuenta. Entra con tu contraseña.';if(m.includes('password'))return 'La contraseña debe tener al menos 6 caracteres.';if(m.includes('email'))return 'Revisa tu correo.';if(m.includes('rate limit'))return 'Se alcanzó el límite por ahora. Espera unos minutos.';return 'No se pudo completar. Revisa tu conexión e inténtalo de nuevo.'}
 function applyTema(t){db.tema=normTema(t);if(db.tema!=='noche')db.temaDia=db.tema;document.documentElement.dataset.t=db.tema;try{localStorage.setItem(TKEY,db.tema)}catch{}save()}
-function diaNocheBtn(){const noche=db.tema==='noche';const b=btn(noche?'☀️ Día':'🌙 Noche',()=>{applyTema(noche?(db.temaDia||'rosa'):'noche');render()});b.setAttribute('aria-pressed',noche);b.setAttribute('aria-label',noche?'Cambiar a modo día':'Cambiar a modo noche');return b}
+function diaNocheBtn(){const noche=db.tema==='noche';const b=btnIco(noche?'sol':'luna',noche?'Día':'Noche',()=>{applyTema(noche?(db.temaDia||'rosa'):'noche');render()});b.setAttribute('aria-pressed',noche);b.setAttribute('aria-label',noche?'Cambiar a modo día':'Cambiar a modo noche');return b}
 function temaDialog(){open(h3('Tema'),el('p',{textContent:'Elige tu paleta femenina'}),acts(...TEMAS.map(([v,t,c])=>{const b=btn('',()=>{applyTema(v);$('#d').close();render()},db.tema===v?'pri':'');b.append(el('span',{className:'sw',style:'background:'+c}),t);return b})),acts(btn('Cerrar',()=>$('#d').close())))}
 function save(){if(locked)return true;try{localStorage.setItem(KEY,JSON.stringify(db))}catch{alert('No hay más espacio. Borra alguna foto y descarga un respaldo.');return false}scheduleSync();return true}
 function el(t,p={},...k){const e=Object.assign(document.createElement(t),p);e.append(...k);return e}
 const btn=(t,f,c='')=>el('button',{type:'button',textContent:t,onclick:f,className:c});
+const icoF=d=>`<svg class="ico-fino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICO={sol:icoF('<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>'),luna:icoF('<path d="M20 14.8A8.2 8.2 0 1 1 9.2 4a6.6 6.6 0 0 0 10.8 10.8Z"/><path d="M18.5 3.5l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5Z"/>'),chat:icoF('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9.5L4 20Z"/><path d="M8.5 9.5h7M8.5 12.8h4.5"/>'),flor:icoF('<circle cx="12" cy="12" r="2"/><circle cx="12" cy="6.2" r="2.8"/><circle cx="17.2" cy="10" r="2.8"/><circle cx="15.4" cy="16.4" r="2.8"/><circle cx="8.6" cy="16.4" r="2.8"/><circle cx="6.8" cy="10" r="2.8"/>')};
+const btnIco=(i,t,f,c='')=>{const b=btn('',f,c);b.innerHTML=ICO[i]+(t?' '+t:'');return b};
 const card=(...k)=>el('div',{className:'card'},...k),acts=(...k)=>el('div',{className:'acts'},...k);
 function h3(t){const e=el('h3',{});e.append(document.createTextNode(t));return e}
 const iso=d=>d.toLocaleDateString('sv'),id=()=>Date.now().toString(36),done=()=>{save();render()};
@@ -566,7 +572,7 @@ const sel=el('input',{type:'month',value:mesSel,onchange:()=>{mesSel=sel.value;r
 const campo=(k,l)=>{const t=el('textarea',{rows:3,value:m[k]||'',onchange:()=>{m[k]=t.value;save()}});return el('label',{},l,t)};
 return[card(h3('Mi planificación mensual'),el('label',{},'Mes',sel),campo('objetivos','Objetivos del mes'),campo('prioridades','Prioridades'),campo('fechas','Fechas importantes'),campo('pendientes','Pendientes'),campo('revision','Revisión de avances'),campo('cierre','Cierre mensual'))]}
 function retro(){const hechas=db.metas.filter(m=>m.lograda),pend=db.metas.filter(m=>!m.lograda),exp=db.experiencias.filter(e=>e.cumplida),carta=el('textarea',{rows:8,value:db.carta,placeholder:'Querida yo del próximo año…',onchange:()=>{db.carta=carta.value;save()}});
-return[card(h3('Mi año en retrospectiva'),el('p',{textContent:'Metas cumplidas: '+hechas.length+'\n⏳ Metas pendientes: '+pend.length+'\n Experiencias vividas: '+exp.length+'\nSueños del vision board cumplidos: '+db.fotos.filter(f=>f.cumplido).length+'\nEntradas de diario: '+db.diario.length+'\nRegistros de bienestar: '+db.bienestar.length+'\nFotografías del año: '+fotosAnio().length+' de 24 (2 por mes)'}),bar(hechas.length,db.metas.length||1)),
+return[card(h3('Mi año en retrospectiva'),el('p',{textContent:'Metas cumplidas: '+hechas.length+'\n· Metas pendientes: '+pend.length+'\n Experiencias vividas: '+exp.length+'\nSueños del vision board cumplidos: '+db.fotos.filter(f=>f.cumplido).length+'\nEntradas de diario: '+db.diario.length+'\nRegistros de bienestar: '+db.bienestar.length+'\nFotografías del año: '+fotosAnio().length+' de 24 (2 por mes)'}),bar(hechas.length,db.metas.length||1)),
 card(h3('Logros personales'),el('p',{textContent:[...hechas.map(m=>'· '+m.desc),...exp.map(e=>' '+e.desc)].join('\n')||'Aquí brillarán tus logros.'})),
 fotografiasAnioCard(),
 card(h3('Carta para mi yo del próximo año'),carta,acts(btn('Guardar carta',()=>{db.carta=carta.value;done()},'pri')))]}
@@ -647,7 +653,7 @@ finanzas:['finanzas','Finanzas',finanzas],bienestar:['bienestar','Bienestar',bie
 logros:['logros','Logros',()=>{const l=db.metas.filter(m=>m.lograda);return l.length?l.map(goal):[card('Aquí brillarán las metas que cumplas.')]}],reportes:['reportes','Reportes',reportes]};
 
 const SOPORTE='https://wa.me/529901038894?text='+encodeURIComponent('Hola, necesito soporte con CumplIA');
-const soporteBtn=(t='💬 Soporte')=>el('a',{className:'mpBtn',href:SOPORTE,target:'_blank',rel:'noopener',textContent:t});
+const soporteBtn=(t='Soporte')=>el('a',{className:'mpBtn',href:SOPORTE,target:'_blank',rel:'noopener',innerHTML:ICO.chat+' '+t});
 function legalDialog(tipo){const priv=tipo==='privacidad';
 const secs=priv?[
 ['Responsable','AppIA es responsable del tratamiento de tus datos personales en CumplIA. Puedes contactarnos con el botón de Soporte.'],
@@ -724,7 +730,7 @@ const faq=[['¿Cuánto cuesta?','Fundadora $29 MXN/mes (primeras 100), anualidad
 pan.replaceChildren(btn('✕',()=>{pan.hidden=true;asisAbierto=false},'cerrarX'),h3('Tu asistente'),el('label',{},'¿Qué buscas?',buscar),res,
 h3('Acciones rápidas'),acts(btn('+ Meta',()=>ir('metas')),btn('+ Hábito',()=>ir('habitos')),btn('+ Journaling',()=>ir('diario')),btn('Mi ritual',()=>ir('ritual')),btn('Reportes',()=>ir('reportes')),btn('Perfil',()=>{pan.hidden=true;asisAbierto=false;settings()})),
 h3('Preguntas frecuentes'),...faq.map(([q,a])=>el('details',{},el('summary',{textContent:q}),el('p',{textContent:a}))),
-acts(soporteBtn('💬 Hablar con Soporte')));
+acts(soporteBtn('Hablar con Soporte')));
 pan.hidden=false}
 
 const notifPrefs=()=>{ensurePerfil();return db.notificaciones};
@@ -752,7 +758,7 @@ else mostrarNotif('Hoy tienes un plan',e.titulo+' · '+(e.hora||''),'agenda0_'+e
 if(notifPrefs().ciclo){const calc=cicloCalc();if(calc){const d=diasHasta(calc.next);
 if(d===2)mostrarNotif('Tu periodo se acerca','Llega en 2 días, según tu ciclo. Prepárate con calma.','ciclo2_'+iso(calc.next));
 if(d===0)mostrarNotif('Hoy llega tu periodo','Cuídate mucho hoy.','ciclo0_'+iso(calc.next))}}
-if(notifPrefs().journaling&&ahora.getHours()>=20&&!db.diario.some(r=>r.fecha===hoy))mostrarNotif('Tu journaling de hoy ✍️','¿Cómo te fue hoy? Escríbelo en CumplIA.','journaling_'+hoy)}
+if(notifPrefs().journaling&&ahora.getHours()>=20&&!db.diario.some(r=>r.fecha===hoy))mostrarNotif('Tu journaling de hoy','¿Cómo te fue hoy? Escríbelo en CumplIA.','journaling_'+hoy)}
 function notificacionesCard(){ensurePerfil();const estado=el('p',{textContent:notifEstadoTxt()});
 const toggle=el('input',{type:'checkbox',checked:!!notifPrefs().activas});
 toggle.onchange=async()=>{if(toggle.checked){toggle.checked=await activarNotificaciones()}else{db.notificaciones={...notifPrefs(),activas:false};save()}estado.textContent=notifEstadoTxt()};
@@ -796,7 +802,7 @@ const theme=el('select',{},...TEMAS.map(([v,t])=>new Option(t.trim(),v)));theme.
 const fotoImg=p.foto?el('img',{className:'avatar',src:p.foto,alt:'Tu foto'}):el('div',{className:'avatar',style:'display:flex;align-items:center;justify-content:center;font-size:34px;background:var(--soft)',textContent:'C'});
 const fotoFile=el('input',{type:'file',accept:'image/*',hidden:true,onchange:async()=>{if(!fotoFile.files[0])return;const img=await imagenComprimida(fotoFile.files[0]);if(img){db.perfil.foto=img;save();settings()}else alert('No pude abrir esa imagen.')}});
 const file=el('input',{type:'file',accept:'.json',onchange:async()=>{try{const o=JSON.parse(await file.files[0].text());if(!valid(o))throw 0;if(confirm('Esto reemplaza todos tus datos. ¿Continuar?')){db=o;locked=false;normalizeDb();$('#d').close();done()}}catch{alert('Ese archivo no es un respaldo válido.')}}});
-open(card(el('div',{className:'perfilHead'},fotoImg,h3(db.nombre?'Hola, '+db.nombre.split(/\s+/)[0]+' 👋':'Mi perfil'),el('p',{textContent:(sessionUser?.email||'')+(p.ciudad?' · '+p.ciudad:'')})),acts(btn('Cambiar mi foto',()=>fotoFile.click()),p.foto?btn('Quitar foto',()=>{delete db.perfil.foto;save();settings()}):''),fotoFile),
+open(card(el('div',{className:'perfilHead'},fotoImg,(()=>{const x=h3(db.nombre?'Hola, '+db.nombre.split(/\s+/)[0]:'Mi perfil');if(db.nombre)x.insertAdjacentHTML('beforeend',' '+ICO.flor);return x})(),el('p',{textContent:(sessionUser?.email||'')+(p.ciudad?' · '+p.ciudad:'')})),acts(btn('Cambiar mi foto',()=>fotoFile.click()),p.foto?btn('Quitar foto',()=>{delete db.perfil.foto;save();settings()}):''),fotoFile),
 el('label',{},'Tu nombre',name),el('label',{},'Ciudad',ciudad),el('label',{},'Fecha de nacimiento',nacimiento),el('label',{},'Mi palabra del año',palabra),el('label',{},'Tema',theme),
 acts(btn('Guardar mi perfil',()=>{db.nombre=name.value.trim();db.perfil={...db.perfil,ciudad:ciudad.value.trim(),nacimiento:nacimiento.value};db.palabra=palabra.value.trim();applyTema(db.tema==='noche'?'noche':theme.value);if(db.tema==='noche')db.temaDia=theme.value;$('#d').close();done()},'pri')),
 notificacionesCard(),calificaCard(),
