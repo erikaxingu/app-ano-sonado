@@ -738,7 +738,7 @@ h3(authMode==='login'?'Iniciar sesión':'Crear cuenta nueva'),
 el('label',{},'Correo',email),el('label',{},'Contraseña',pass),...(authMode==='signup'?[aceptaLbl]:[]),acts(submit,toggle),msg);
 const resCont=el('div',{});resenasSec(resCont);
 setTimeout(pintarRegistro,0);
-return [card(h3('Hecha para mujeres'),el('p',{textContent:'Manifiesta, crea y planifica tu año soñado: ritual de cierre e inicio, vision board, metas, hábitos, journaling, bienestar y tu ciclo, todo en un solo lugar y respaldado en tu cuenta.'})),
+return [card(h3('Hecha para mujeres'),el('p',{textContent:'Manifiesta, crea y planifica tu año soñado: ritual de cierre e inicio, vision board, metas, hábitos, journaling, bienestar y tu ciclo, todo en un solo lugar y respaldado en tu cuenta.'}),el('p',{},el('b',{textContent:'Libre de publicidad'}))),
 card(fm),traeAno(),preciosAno(),
 card(h3('Tu información es tuya'),el('p',{textContent:'No nos quedamos con tu información. Se guarda en tu cuenta, se respalda en la nube y puedes descargar tu respaldo completo cuando quieras.'})),
 resCont,faqSec(),soporteSec(),card(h3('Legal'),legalLinks())]}
