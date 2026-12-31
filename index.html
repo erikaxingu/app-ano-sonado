@@ -1,8 +1,9 @@
-<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="only light"><meta name="theme-color" content="#fff8f3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CumplIA"><link rel="icon" href="logo-cumplia.png"><link rel="apple-touch-icon" href="icono-180.png"><link rel="manifest" href="manifest.json"><meta name="description" content="CumplIA, hecha para mujeres: vision board, metas, hábitos, calendario menstrual, journaling y bienestar. AppIA - 2026"><meta property="og:title" content="CumplIA"><meta property="og:description" content="Hecha para mujeres: vision board, metas, hábitos, calendario menstrual, journaling y bienestar. AppIA - 2026"><meta property="og:type" content="website"><meta property="og:url" content="https://app-cumplia.pages.dev/"><meta property="og:image" content="https://app-cumplia.pages.dev/og-cumplia.jpg?v=2"><meta property="og:image:secure_url" content="https://app-cumplia.pages.dev/og-cumplia.jpg?v=2"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="CumplIA"><meta property="og:site_name" content="CumplIA"><meta property="og:locale" content="es_MX"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CumplIA"><meta name="twitter:description" content="Vision board, metas, hábitos, calendario menstrual, journaling y bienestar. AppIA - 2026"><meta name="twitter:image" content="https://app-cumplia.pages.dev/og-cumplia.jpg?v=2"><meta name="twitter:image:alt" content="CumplIA · AppIA - 2026"><title>CumplIA</title>
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#fff8f3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CumplIA"><link rel="icon" href="logo-cumplia.png"><link rel="apple-touch-icon" href="icono-180.png"><link rel="manifest" href="manifest.json"><meta name="description" content="CumplIA, hecha para mujeres: vision board, metas, hábitos, calendario menstrual, journaling y bienestar. AppIA - 2026"><meta property="og:title" content="CumplIA"><meta property="og:description" content="Hecha para mujeres: vision board, metas, hábitos, calendario menstrual, journaling y bienestar. AppIA - 2026"><meta property="og:type" content="website"><meta property="og:url" content="https://app-cumplia.pages.dev/"><meta property="og:image" content="https://app-cumplia.pages.dev/og-cumplia.jpg?v=2"><meta property="og:image:secure_url" content="https://app-cumplia.pages.dev/og-cumplia.jpg?v=2"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="CumplIA"><meta property="og:site_name" content="CumplIA"><meta property="og:locale" content="es_MX"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CumplIA"><meta name="twitter:description" content="Vision board, metas, hábitos, calendario menstrual, journaling y bienestar. AppIA - 2026"><meta name="twitter:image" content="https://app-cumplia.pages.dev/og-cumplia.jpg?v=2"><meta name="twitter:image:alt" content="CumplIA · AppIA - 2026"><title>CumplIA</title>
 <style>[hidden]{display:none!important}:root{--bg:#fdf6f5;--soft:#f8e1e4;--ac:#a84f66;--ink:#43303a;--gold:#c9a24b;--card:#fffdfb}
 [data-t=lila]{--bg:#f9f7fe;--soft:#e9e1fa;--ac:#6f52ad}[data-t=durazno]{--bg:#fff8f3;--soft:#fde3d3;--ac:#a9502f}[data-t=salvia]{--bg:#f6f9f4;--soft:#dfebda;--ac:#4d704a}
 [data-t=lavanda]{--bg:#f8f5ff;--soft:#e6dcf7;--ac:#7a5aa6;--ink:#3d3350}[data-t=menta]{--bg:#f3fbf7;--soft:#d7efe2;--ac:#3f7d63;--ink:#2f4038}
 [data-t=dorado]{--bg:#fffaf0;--soft:#f3e3bd;--ac:#9a741f;--ink:#453a24}[data-t=rosa]{--bg:#fdf6f5;--soft:#f8e1e4;--ac:#a84f66;--ink:#43303a}
+[data-t=noche]{--bg:#241a2e;--soft:#3d2c4d;--ac:#e8b4c8;--ink:#f6ecf3;--gold:#e3c878;--card:#31223f}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif;
 background:
@@ -84,11 +85,40 @@ small{opacity:.75;letter-spacing:.02em}
 #asisPanel{position:fixed;left:12px;right:12px;bottom:100px;z-index:61;max-width:520px;margin:auto;background:var(--bg);border:1px solid var(--soft);border-radius:24px;box-shadow:0 24px 60px #43303a40;padding:16px;max-height:70dvh;overflow:auto}
 .modGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modGrid button{text-align:left;border-radius:16px}
 .logoCumplia{width:min(240px,70%);display:block;margin:4px auto 0}
+#temaBar{display:flex;justify-content:flex-end;gap:8px}
+a.precioCard{display:block;text-decoration:none;color:var(--ink);cursor:pointer}
+a.precioCard:hover,a.precioCard:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.precioCard .toca{display:block;margin-top:8px;font-weight:700;color:var(--ac)}
+.registroOpciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.opcionRegistro{text-align:left;border-radius:20px;padding:16px;background:var(--card)}
+.opcionRegistro b{display:block;font-size:17px;color:var(--ac);margin-bottom:4px}
+.opcionRegistro span{font-size:13px;opacity:.85}
+.opcionRegistro.sel{border:2px solid var(--ac);box-shadow:0 10px 24px #a84f6626}
+.opcionRegistro .marca{display:block;margin-top:8px;font-weight:700;color:var(--ac)}
+.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);display:block;margin:4px auto}
+.perfilHead{text-align:center}
+#asisPanel .cerrarX{position:sticky;top:0;float:right;width:54px;height:54px;border-radius:50%;font-size:26px;font-weight:800;background:var(--ac);color:#fff;border:2px solid var(--card);z-index:2}
+.repTabs{display:flex;gap:8px;margin:8px 0}.repTabs button{flex:1}
+.barraFila{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.barraPista{height:16px;border-radius:999px;background:var(--soft);overflow:hidden}
+.barraFill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),var(--gold));min-width:0}
+[data-t=noche] body{background:linear-gradient(180deg,#241a2e,#1c1424 55%,#241a2e)}
+[data-t=noche] .hero,[data-t=noche] .banner{background:linear-gradient(165deg,#31223f,var(--soft) 75%,#31223f)}
+[data-t=noche] nav button,[data-t=noche] #temaBar button{background:#31223fcc;color:var(--ink)}
+[data-t=noche] button,[data-t=noche] input,[data-t=noche] select,[data-t=noche] textarea{background:#3a2a4a;color:var(--ink);border-color:var(--soft)}
+[data-t=noche] input:not([type=checkbox]),[data-t=noche] select,[data-t=noche] textarea{background:#2c1f3a}
+[data-t=noche] .pri{background:linear-gradient(160deg,#a84f66,#8a3d55);color:#fff}
+[data-t=noche] figure,[data-t=noche] .mesAnio,[data-t=noche] .slotVacio{background:linear-gradient(160deg,#31223f,var(--soft))}
+[data-t=noche] dialog{background:#241a2e;color:var(--ink)}
+[data-t=noche] .cal span{background:#2c1f3a}
+[data-t=noche] .cal .per{background:#7a2f4d;color:#ffd9e4}[data-t=noche] .cal .fer{background:#6b5220;color:#ffe9b3}[data-t=noche] .cal .ovu{background:#4b3570;color:#e6dcff}
+[data-t=noche] #asisBtn{background:#31223f}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 </style></head><body><header id="h"></header><div id="temaBar"></div><nav id="nav"></nav><main id="m"></main><div id="syncEstado" role="status"></div><footer id="pie">Tus datos se respaldan en tu cuenta.<br>Creado por AppIA - 2026 © Todos los derechos reservados.</footer><dialog id="d"></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const $=s=>document.querySelector(s),KEY='vision_v1',TKEY='ano_sonado_tema';
 const TEMAS=[['rosa','Rosa','#f8e1e4'],['lavanda','Lavanda','#e6dcf7'],['durazno','Durazno','#fde3d3'],['menta','Menta','#d7efe2'],['dorado',' Dorado','#f3e3bd']];
 const normTema=t=>({lila:'lavanda',salvia:'menta','':'rosa'})[t]||t||'rosa';
+let repPeriodo='semana',registroOpcion='gratis';
 const AREAS=['Salud','Amor','Familia','Dinero','Trabajo','Viajes','Crecimiento','Diversión'];
 const A=['area','Área',AREAS];
 const S={metas:[['desc','Mi meta'],A,['porque','¿Por qué es importante?','area'],['fecha','Fecha objetivo','date'],['trim','Trimestre',['1','2','3','4']],['pasos','Pasos (uno por línea)','area'],['costo','¿Cuánto cuesta? ($, opcional)','number'],['ahorrado','Ya ahorré ($)','number']],
@@ -99,24 +129,26 @@ bienestar:[['desc','¿Cómo me siento hoy?'],['fecha','Fecha','date'],['emocion'
 experiencias:[['desc','Quiero…'],['tipo','Tipo',['Lugar por conocer','Experiencia','Libro por leer','Actividad','Reto personal']],['fecha','Para cuándo (opcional)','date']],
 crecimiento:[['desc','Quiero aprender…'],['tipo','Tipo',['Curso','Habilidad','Libro','Certificación','Proyecto personal','Aprendizaje']],['estado','Estado',['Pendiente','En curso','Terminado']],['notas','Lo que aprendí','area']]};
 const SINTOMAS=['Cólicos','Dolor de cabeza','Hinchazón','Antojos','Acné','Sensibilidad','Náuseas','Dolor de espalda'];
-const empty=()=>({fotos:[],metas:[],habitos:[],diario:[],agenda:[],finanzas:[],bienestar:[],experiencias:[],crecimiento:[],meses:{},carta:'',fotosAnio:[],ciclo:{ultima:'',ciclo:28,periodo:5,registros:[]},palabra:'',nombre:'',tema:'',prio:['','',''],ritual:{}});
+const empty=()=>({fotos:[],metas:[],habitos:[],diario:[],agenda:[],finanzas:[],bienestar:[],experiencias:[],crecimiento:[],meses:{},carta:'',fotosAnio:[],ciclo:{ultima:'',ciclo:28,periodo:5,registros:[]},palabra:'',nombre:'',tema:'',temaDia:'rosa',prio:['','',''],ritual:{},perfil:{},notificaciones:{activas:false,agenda:true,ciclo:true,journaling:true},registro:{}});
 const valid=o=>o&&['fotos','metas','habitos','diario','prio'].every(k=>Array.isArray(o[k]));
 let db,locked=false,view='inicio',calMes=new Date();calMes.setDate(1);
 try{const r=localStorage.getItem(KEY);db=r?JSON.parse(r):empty();if(!valid(db))throw 0}catch{db=empty();locked=true;alert('No se pudieron leer tus datos. No se guardará nada para no sobrescribirlos.')}
-db.tema=normTema(localStorage.getItem(TKEY)||db.tema);ensureRitual();['agenda','finanzas','bienestar','experiencias','crecimiento','fotosAnio'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});if(!db.meses||typeof db.meses!=='object')db.meses={};if(typeof db.carta!=='string')db.carta='';if(!db.ciclo||typeof db.ciclo!=='object')db.ciclo={ultima:'',ciclo:28,periodo:5,registros:[]};db.ciclo.ciclo=+db.ciclo.ciclo||28;db.ciclo.periodo=+db.ciclo.periodo||5;if(!Array.isArray(db.ciclo.registros))db.ciclo.registros=[];
+db.tema=normTema(localStorage.getItem(TKEY)||db.tema);ensureRitual();if(!db.perfil||typeof db.perfil!=='object')db.perfil={};if(!db.notificaciones||typeof db.notificaciones!=='object')db.notificaciones={activas:false,agenda:true,ciclo:true,journaling:true};if(!db.registro||typeof db.registro!=='object')db.registro={};if(!db.temaDia)db.temaDia=db.tema==='noche'?'rosa':db.tema;['agenda','finanzas','bienestar','experiencias','crecimiento','fotosAnio'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});if(!db.meses||typeof db.meses!=='object')db.meses={};if(typeof db.carta!=='string')db.carta='';if(!db.ciclo||typeof db.ciclo!=='object')db.ciclo={ultima:'',ciclo:28,periodo:5,registros:[]};db.ciclo.ciclo=+db.ciclo.ciclo||28;db.ciclo.periodo=+db.ciclo.periodo||5;if(!Array.isArray(db.ciclo.registros))db.ciclo.registros=[];
 
 const SUPABASE_URL='https://zyqpdvktmkwxwnrlsdkz.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5cXBkdmt0bWt3eHducmxzZGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NjA0NjUsImV4cCI6MjExNDEzNjQ2NX0._-sVyBGjlvqU6nRmJ3WfM2HBz_nOYRuxMIZDTVCb2Ss';
 const sb=window.supabase?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 let sessionUser=null,authMode='login',authChecked=false,syncTimer=null,syncing=false,syncQueued=false,pulledFor=null;
 function ensureRitual(){if(!db.ritual||typeof db.ritual!=='object'||Array.isArray(db.ritual))db.ritual={};const r=db.ritual;['cierre','quien','version','circulo','visualiza','habitos','pasos'].forEach(k=>{if(!r[k]||typeof r[k]!=='object'||Array.isArray(r[k]))r[k]={}});if(!Array.isArray(r.gratitudes))r.gratitudes=[];r.gratitudes=r.gratitudes.slice(0,25).map(x=>String(x||''));if(typeof r.cartaPasado!=='string')r.cartaPasado='';if(!r.checkin||typeof r.checkin!=='object'||Array.isArray(r.checkin))r.checkin={};return r}
-function normalizeDb(){ensureRitual();db.tema=normTema(localStorage.getItem(TKEY)||db.tema);['agenda','finanzas','bienestar','experiencias','crecimiento','fotosAnio'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});if(!db.meses||typeof db.meses!=='object')db.meses={};if(typeof db.carta!=='string')db.carta='';if(!db.ciclo||typeof db.ciclo!=='object')db.ciclo={ultima:'',ciclo:28,periodo:5,registros:[]};db.ciclo.ciclo=+db.ciclo.ciclo||28;db.ciclo.periodo=+db.ciclo.periodo||5;if(!Array.isArray(db.ciclo.registros))db.ciclo.registros=[]}
+function ensurePerfil(){if(!db.perfil||typeof db.perfil!=='object')db.perfil={};if(!db.notificaciones||typeof db.notificaciones!=='object')db.notificaciones={activas:false,agenda:true,ciclo:true,journaling:true};if(!db.registro||typeof db.registro!=='object')db.registro={};if(!db.temaDia)db.temaDia=db.tema==='noche'?'rosa':(db.tema||'rosa')}
+function normalizeDb(){ensureRitual();ensurePerfil();db.tema=normTema(localStorage.getItem(TKEY)||db.tema);['agenda','finanzas','bienestar','experiencias','crecimiento','fotosAnio'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});if(!db.meses||typeof db.meses!=='object')db.meses={};if(typeof db.carta!=='string')db.carta='';if(!db.ciclo||typeof db.ciclo!=='object')db.ciclo={ultima:'',ciclo:28,periodo:5,registros:[]};db.ciclo.ciclo=+db.ciclo.ciclo||28;db.ciclo.periodo=+db.ciclo.periodo||5;if(!Array.isArray(db.ciclo.registros))db.ciclo.registros=[]}
 function setSync(t){const e=$('#syncEstado');if(e)e.textContent=t}
 function scheduleSync(){if(!sessionUser||!sb)return;setSync('Guardando…');clearTimeout(syncTimer);syncTimer=setTimeout(pushCloud,800)}
 async function pushCloud(){if(!sessionUser||!sb||locked)return;if(syncing){syncQueued=true;return}syncing=true;try{const {error}=await sb.from('ano_sonado_backups').upsert({user_id:sessionUser.id,payload:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;setSync('Guardado en la nube ✓ · '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}))}catch(err){console.warn('Respaldo automático:',err?.message||err);setSync('Sin conexión · tus datos siguen en este dispositivo y se respaldan al volver internet.')}syncing=false;if(syncQueued){syncQueued=false;scheduleSync()}}
 async function pullCloud(){if(!sessionUser||!sb)return;try{const {data,error}=await sb.from('ano_sonado_backups').select('payload').eq('user_id',sessionUser.id).maybeSingle();if(error)throw error;if(data&&valid(data.payload)){db=data.payload;locked=false;normalizeDb();try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}setSync('Guardado en la nube ✓')}else if(!locked){await pushCloud()}else setSync('Guardado en la nube ✓')}catch(err){console.warn('Descarga de respaldo:',err?.message||err);setSync('No se pudo bajar tu respaldo; se muestran los datos de este navegador.')}}
 function sbError(err){const m=(err?.message||'').toLowerCase();if(m.includes('invalid login'))return 'Correo o contraseña incorrectos.';if(m.includes('already registered')||m.includes('already exists'))return 'Ese correo ya tiene cuenta. Entra con tu contraseña.';if(m.includes('password'))return 'La contraseña debe tener al menos 6 caracteres.';if(m.includes('email'))return 'Revisa tu correo.';if(m.includes('rate limit'))return 'Se alcanzó el límite por ahora. Espera unos minutos.';return 'No se pudo completar. Revisa tu conexión e inténtalo de nuevo.'}
-function applyTema(t){db.tema=normTema(t);document.documentElement.dataset.t=db.tema;try{localStorage.setItem(TKEY,db.tema)}catch{}save()}
+function applyTema(t){db.tema=normTema(t);if(db.tema!=='noche')db.temaDia=db.tema;document.documentElement.dataset.t=db.tema;try{localStorage.setItem(TKEY,db.tema)}catch{}save()}
+function diaNocheBtn(){const noche=db.tema==='noche';const b=btn(noche?'☀️ Día':'🌙 Noche',()=>{applyTema(noche?(db.temaDia||'rosa'):'noche');render()});b.setAttribute('aria-pressed',noche);b.setAttribute('aria-label',noche?'Cambiar a modo día':'Cambiar a modo noche');return b}
 function temaDialog(){open(h3('Tema'),el('p',{textContent:'Elige tu paleta femenina'}),acts(...TEMAS.map(([v,t,c])=>{const b=btn('',()=>{applyTema(v);$('#d').close();render()},db.tema===v?'pri':'');b.append(el('span',{className:'sw',style:'background:'+c}),t);return b})),acts(btn('Cerrar',()=>$('#d').close())))}
 function save(){if(locked)return true;try{localStorage.setItem(KEY,JSON.stringify(db))}catch{alert('No hay más espacio. Borra alguna foto y descarga un respaldo.');return false}scheduleSync();return true}
 function el(t,p={},...k){const e=Object.assign(document.createElement(t),p);e.append(...k);return e}
@@ -283,6 +315,13 @@ el('div',{className:'fotosMes'},...lista.map(fotoAnioFigure)),
 acts(btn('Ver por mes en Retrospectiva',()=>{view='retro';render()})))}
 
 function reportes(){
+const dias=repPeriodo==='semana'?7:30,desde=new Date();desde.setDate(desde.getDate()-(dias-1));const desdeIso=iso(desde),hoyIso=iso(new Date());
+const enPeriodo=f=>f&&f>=desdeIso&&f<=hoyIso;
+const conteos=[['Journaling',db.diario.filter(r=>enPeriodo(r.fecha)).length],['Bienestar',db.bienestar.filter(r=>enPeriodo(r.fecha)).length],['Hábitos marcados',db.habitos.reduce((a,h)=>a+(h.dias||[]).filter(enPeriodo).length,0)],['Experiencias vividas',db.experiencias.filter(r=>enPeriodo(r.cumplidaEn)).length],['Planes en agenda',db.agenda.filter(r=>enPeriodo(r.fecha)).length],['Registros de ciclo',db.ciclo.registros.filter(r=>enPeriodo(r.fecha)).length]];
+const maxC=Math.max(1,...conteos.map(x=>x[1]));
+const periodoCard=card(h3(repPeriodo==='semana'?'Tu semana':'Tu mes'),el('div',{className:'repTabs'},btn('Esta semana',()=>{repPeriodo='semana';render()},repPeriodo==='semana'?'pri':''),btn('Este mes',()=>{repPeriodo='mes';render()},repPeriodo==='mes'?'pri':'')),
+...conteos.map(([t,n])=>el('div',{className:'barraFila'},el('span',{textContent:t}),el('div',{className:'barraPista'},el('div',{className:'barraFill',style:'width:'+Math.round(n/maxC*100)+'%'})),el('b',{textContent:n}))),
+el('p',{textContent:'Lo más activo: '+(conteos.slice().sort((a,b)=>b[1]-a[1])[0][1]?conteos.slice().sort((a,b)=>b[1]-a[1])[0][0]:'aún nada en este periodo')+' · Sigue a tu ritmo 🌸'}));
 const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
 const linea=(t,a,b,detalle='')=>card(h3(t),el('div',{textContent:a+' de '+b+' · '+pct(a,b)+(detalle?'\n'+detalle:'')}),bar(a,b||1));
 const suenos=db.fotos.filter(f=>f.cumplido).length;
@@ -301,7 +340,7 @@ const crecOk=db.crecimiento.filter(r=>r.estado==='Terminado').length,crecCurso=d
 const meses=Object.values(db.meses||{}),mesesCierre=meses.filter(m=>m.cierre&&m.cierre.trim()).length;
 const totalItems=db.fotos.length+db.metas.length+db.experiencias.length+db.crecimiento.length;
 const totalOk=suenos+metasOk+expOk+crecOk;
-return [
+return [periodoCard,
 card(h3('Tu avance en general'),el('p',{textContent:'Sueños, metas, experiencias y crecimiento cumplidos: '+totalOk+' de '+totalItems+' · '+pct(totalOk,totalItems)}),bar(totalOk,totalItems||1),el('p',{textContent:(db.palabra?'Tu palabra del año: '+db.palabra+'\n':'')+'Prioridades del mes escritas: '+db.prio.filter(x=>x&&x.trim()).length+' de 3'})),
 linea('Fotografías del año',fotosAnio().length,24,'Meses con fotografías: '+MESES.filter((_,i)=>fotosDeMes(i+1).length).length+' de 12 · 2 por mes, junto a tu vision board'),
 linea('Vision board',suenos,db.fotos.length,'Categorías elegidas: '+new Set(db.fotos.map(f=>f.area)).size+' de '+AREAS.length+' · Sueños cumplidos: '+suenos),
@@ -312,7 +351,7 @@ card(h3('Finanzas'),el('p',{textContent:'Metas financieras: '+db.finanzas.length
 card(h3('Bienestar'),el('p',{textContent:'Registros: '+db.bienestar.length+'\nEnergía promedio: '+energia+(energia==='—'?'':'/10')})),
 linea('Experiencias',expOk,db.experiencias.length,'Por vivir: '+(db.experiencias.length-expOk)),
 linea('Crecimiento',crecOk,db.crecimiento.length,'En curso: '+crecCurso),
-card(h3('Diario y planificación'),el('p',{textContent:'Entradas de journaling: '+db.diario.length+' ('+db.diario.filter(r=>r.foto).length+' con foto)\nMeses planificados: '+meses.length+' · Con cierre mensual: '+mesesCierre+'\nCarta para tu yo del próximo año: '+(db.carta.trim()?'escrita':'aún no')}))
+card(h3('Journaling y planificación'),el('p',{textContent:'Entradas de journaling: '+db.diario.length+' ('+db.diario.filter(r=>r.foto).length+' con foto)\nMeses planificados: '+meses.length+' · Con cierre mensual: '+mesesCierre+'\nCarta para tu yo del próximo año: '+(db.carta.trim()?'escrita':'aún no')}))
 ]}
 async function wallpaper(){if(!db.fotos.length)return alert('Agrega primero una foto o frase.');
 const c=el('canvas',{width:1080,height:1920}),x=c.getContext('2d'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -485,13 +524,13 @@ const secs=priv?[
 ['Datos que tratamos','Tu correo y contraseña de acceso (la contraseña la resguarda nuestro proveedor de autenticación, no la vemos), tu nombre si lo escribes, y todo lo que tú capturas: metas, hábitos, diario, bienestar, finanzas, experiencias, crecimiento, agenda, tu ciclo menstrual (fechas, síntomas, ánimo), fotos de tu vision board y de tu año, tu carta y tu palabra del año.'],
 ['Para qué los usamos','Para que uses CumplIA, guardar y sincronizar tu información en tu cuenta, mostrarte tus reportes y avisos de tu ciclo, y darte soporte. No vendemos tus datos ni los usamos para publicidad de terceros.'],
 ['Proveedores','Usamos proveedores de infraestructura y pago (alojamiento, base de datos y Mercado Pago) que tratan los datos solo para prestarnos el servicio. No guardamos los datos de tu tarjeta: el pago lo procesa Mercado Pago.'],
-['Tu información es tuya','Puedes descargar tu respaldo completo en Mi espacio cuando quieras. No nos quedamos con tu información.'],
+['Tu información es tuya','Puedes descargar tu respaldo completo en tu Perfil cuando quieras. No nos quedamos con tu información.'],
 ['Tus derechos','Puedes pedir acceso, rectificación, cancelación u oposición (derechos ARCO), revocar tu consentimiento o pedir la eliminación de tu cuenta y tus datos desde Soporte.'],
 ['Conservación y cambios','Conservamos tus datos mientras tengas tu cuenta. Si este aviso cambia, te lo mostraremos dentro de CumplIA.']]
 :[
 ['El servicio','CumplIA es una app de AppIA hecha para mujeres: ritual de cierre e inicio de año, vision board, metas, hábitos, journaling, plan anual, finanzas personales, bienestar, experiencias, crecimiento, journaling, planificación mensual, retrospectiva, agenda, reportes y calendario de tu ciclo. Al crear tu cuenta aceptas estos términos y el Aviso de Privacidad.'],
-['Precios y pago','Precio fundador $29 MXN al mes para las primeras 100 suscriptoras; anualidad de lanzamiento $299 MXN; precio regular anual $399 MXN; alternativa mensual $49 MXN al mes. El pago se hace con Mercado Pago. Paga con el mismo correo de tu cuenta para identificar tu pago; si pagaste con otro correo, avísanos a Soporte.'],
-['Cancelación','No hay cargos automáticos de nuestra parte: tú decides cuándo renovar. Si cancelas, conservas tu acceso hasta el fin del periodo pagado y puedes descargar tu respaldo en Mi espacio.'],
+['Precios y pago','Al registrarte eliges empezar gratis o pagar ahora. Precio fundador $29 MXN al mes para las primeras 100 suscriptoras; anualidad de lanzamiento $299 MXN; precio regular anual $399 MXN; alternativa mensual $49 MXN al mes. El pago se hace con Mercado Pago. Paga con el mismo correo de tu cuenta para identificar tu pago; si pagaste con otro correo, avísanos a Soporte.'],
+['Cancelación','No hay cargos automáticos de nuestra parte: tú decides cuándo renovar. Si cancelas, conservas tu acceso hasta el fin del periodo pagado y puedes descargar tu respaldo en tu Perfil.'],
 ['Tu ciclo y tu bienestar','Las fechas de periodo, ovulación y ventana fértil son estimaciones a partir de lo que registras; no son un método anticonceptivo ni sustituyen la orientación de una profesional de la salud. CumplIA no da diagnósticos ni tratamientos.'],
 ['Tu contenido','Tus metas, diario, fotos y demás contenido son tuyos. Eres responsable de lo que capturas y de tener derecho sobre las fotos que subas.'],
 ['Uso adecuado','No uses CumplIA para fines ilícitos ni para afectar a otras personas. Podemos suspender cuentas que incumplan estos términos.'],
@@ -501,9 +540,9 @@ const legalLinks=()=>acts(btn('Aviso de Privacidad',()=>legalDialog('privacidad'
 function soporteSec(){return card(h3('Soporte'),el('p',{textContent:'Estamos para ayudarte 🌸 Escríbenos si pagaste con otro correo, si no puedes entrar a tu cuenta o si tienes cualquier duda con CumplIA.'}),soporteBtn())}
 function faqSec(){const qs=[['¿Para quién es CumplIA?','Para mujeres que quieren manifestar, crear y planificar su año: ritual de cierre e inicio, vision board, metas, hábitos, journaling, bienestar y su ciclo, todo en un solo lugar.'],
 ['¿Cuánto cuesta?','Precio fundador $29 MXN al mes para las primeras 100 suscriptoras; anualidad de lanzamiento $299 MXN; precio regular anual $399 MXN; o $49 MXN al mes. Pagas con Mercado Pago, con el mismo correo de tu cuenta.'],
-['¿Mi información está segura?','Tu información se guarda en tu cuenta y se respalda en la nube. Puedes descargar tu respaldo completo en Mi espacio cuando quieras: tu información es tuya.'],
+['¿Mi información está segura?','Tu información se guarda en tu cuenta y se respalda en la nube. Puedes descargar tu respaldo completo en tu Perfil cuando quieras: tu información es tuya.'],
 ['¿El calendario de mi ciclo es exacto?','Es una estimación según tus registros: periodo, ovulación y ventana fértil aproximados. No es método anticonceptivo ni sustituye a tu ginecóloga.'],
-['¿Puedo cambiar el color?','Sí, con el botón Tema eliges tu paleta: Rosa, Lavanda, Durazno, Menta o Dorado.'],
+['¿Puedo cambiar el color?','Sí, con el botón Tema eliges tu paleta: Rosa, Lavanda, Durazno, Menta o Dorado, y con Día/Noche cambias el modo.'],['¿Cómo empiezo?','Al registrarte eliges empezar gratis o pagar ahora con Mercado Pago, con el mismo correo de tu cuenta.'],['¿CumplIA me manda avisos?','Sí, en tu Perfil activas notificaciones de tu agenda, tu ciclo y tu journaling.'],
 ['¿Cómo pido ayuda?','Con el botón de Soporte de esta página.']];
 return el('section',{className:'faq'},h3('Preguntas frecuentes'),...qs.map(([q,a])=>el('details',{},el('summary',{textContent:q}),el('p',{textContent:a}))))}
 async function resenasSec(cont){cont.replaceChildren(card(h3('Reseñas'),el('p',{textContent:'Cargando reseñas…'})));
@@ -542,38 +581,104 @@ b.addEventListener('pointerup',e=>{if(drag&&drag.moved){try{localStorage.setItem
 b.addEventListener('click',e=>{if(b.dataset.drag){e.stopImmediatePropagation();e.preventDefault()}},true);
 document.body.append(b)}
 function panelAsis(){let pan=$('#asisPanel');if(!pan){pan=el('div',{id:'asisPanel'});document.body.append(pan)}
-const buscar=el('input',{placeholder:'Busca un módulo…',type:'search'});const res=el('div',{className:'modGrid'});
-const pintar=q=>{const mods=Object.entries(VIEWS).filter(([k,[i,t]])=>!q||t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q));
-res.replaceChildren(...mods.map(([k,[i,t]])=>btn(t,()=>{if(!sessionUser){pan.hidden=true;asisAbierto=false;return}view=k;pan.hidden=true;asisAbierto=false;render()})))};
-buscar.oninput=()=>pintar(buscar.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''));
-pintar('');
-pan.replaceChildren(h3('Tu asistente 🌸'),el('label',{},'¿Qué buscas?',buscar),res,
-el('p',{textContent:'¿Cuánto cuesta? Fundadora $29 MXN/mes (primeras 100), anualidad de lanzamiento $299, regular $399 al año o $49 al mes.'}),
-el('p',{textContent:'Tu información se guarda en tu cuenta y puedes descargar tu respaldo en Mi espacio.'}),
-acts(soporteBtn('💬 Hablar con Soporte'),btn('✕ Cerrar',()=>{pan.hidden=true;asisAbierto=false})));
+const buscar=el('input',{placeholder:'Busca un módulo, meta, hábito…',type:'search'});const res=el('div',{className:'modGrid'});
+const norm=q=>q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const ir=(k)=>{view=k;pan.hidden=true;asisAbierto=false;render()};
+const pintar=q0=>{const q=norm(q0.trim());const mods=Object.entries(VIEWS).filter(([k,[i,t]])=>!q||norm(t).includes(q)).map(([k,[i,t]])=>btn(t,()=>ir(k)));
+const datos=[];
+if(q){[['metas','Meta'],['habitos','Hábito'],['diario','Journaling'],['experiencias','Experiencia'],['crecimiento','Crecimiento']].forEach(([k,lab])=>db[k].filter(r=>norm(r.desc||'').includes(q)).slice(0,4).forEach(r=>datos.push(btn(lab+': '+(r.desc||''),()=>ir(k)))));
+db.agenda.filter(r=>norm(r.titulo||'').includes(q)).slice(0,4).forEach(r=>datos.push(btn('Agenda: '+r.titulo,()=>ir('inicio'))))}
+res.replaceChildren(...(mods.length||datos.length?[...mods,...datos]:[el('p',{textContent:'Sin resultados. Prueba con otra palabra.'})]))};
+buscar.oninput=()=>pintar(buscar.value);pintar('');
+const faq=[['¿Cuánto cuesta?','Fundadora $29 MXN/mes (primeras 100), anualidad de lanzamiento $299, regular $399 al año o $49 al mes.'],['¿Mis datos se guardan solos?','Sí, en tu cuenta en la nube. Puedes descargar tu respaldo en Perfil.'],['¿Cómo activo avisos?','En Perfil → Notificaciones. En iPhone agrega CumplIA a tu pantalla de inicio y ábrela desde ahí.'],['¿Puedo cambiar el color?','Sí, con Tema eliges tu paleta y con Día/Noche cambias el modo.']];
+pan.replaceChildren(btn('✕',()=>{pan.hidden=true;asisAbierto=false},'cerrarX'),h3('Tu asistente 🌸'),el('label',{},'¿Qué buscas?',buscar),res,
+h3('Acciones rápidas'),acts(btn('+ Meta',()=>ir('metas')),btn('+ Hábito',()=>ir('habitos')),btn('+ Journaling',()=>ir('diario')),btn('Mi ritual',()=>ir('ritual')),btn('Reportes',()=>ir('reportes')),btn('Perfil',()=>{pan.hidden=true;asisAbierto=false;settings()})),
+h3('Preguntas frecuentes'),...faq.map(([q,a])=>el('details',{},el('summary',{textContent:q}),el('p',{textContent:a}))),
+acts(soporteBtn('💬 Hablar con Soporte')));
 pan.hidden=false}
 
-function preciosAno(){const p=(t,b,s,d)=>el('div',{className:'precioCard'+(d?' destacado':'')},el('small',{textContent:t}),el('b',{textContent:b}),el('span',{textContent:s}));return el('section',{className:'precios'},h3('Precios'),el('div',{className:'preciosGrid'},p('Precio fundador','$29 MXN/mes','Para las primeras 100 suscriptoras.',1),p('Anualidad de lanzamiento','$299 MXN','Equivale a $24.92 mensuales.'),p('Precio regular anual','$399 MXN','Equivale a $33.25 mensuales.'),p('Alternativa mensual','$49 MXN/mes','Para nuevas suscriptoras.')),el('a',{className:'mpBtn',href:'https://mpago.la/22yFBXc',target:'_blank',rel:'noopener',textContent:'Pagar con Mercado Pago'}),el('p',{textContent:'Paga con el mismo correo de tu cuenta. Si pagaste con otro correo, avísanos a Soporte.'}),el('a',{className:'mpBtn',href:'https://mpago.la/1pMGYzb',target:'_blank',rel:'noopener',textContent:'Pagar con Mercado Pago'}))}
+const notifPrefs=()=>{ensurePerfil();return db.notificaciones};
+const notifSoportadas=()=>('Notification' in window)&&('serviceWorker' in navigator);
+const esIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+const instalada=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function notifEstadoTxt(){if(!notifSoportadas())return esIOS()&&!instalada()?'En iPhone, primero agrega CumplIA a tu pantalla de inicio y ábrela desde ahí para activar notificaciones (iOS 16.4 o más nuevo).':'Este navegador no soporta notificaciones.';
+if(Notification.permission==='denied')return 'Las notificaciones están bloqueadas en este dispositivo. Actívalas en los ajustes de tu teléfono o navegador para CumplIA.';
+if(Notification.permission==='granted')return notifPrefs().activas?'Recordatorios activos en este dispositivo.':'Permiso concedido; enciende el interruptor para recibir recordatorios.';
+return 'Aún no activas las notificaciones en este dispositivo.'}
+async function activarNotificaciones(){if(!notifSoportadas()){alert(notifEstadoTxt());return false}
+if(esIOS()&&!instalada()){alert('En iPhone, primero agrega CumplIA a tu pantalla de inicio y ábrela desde ahí. Después activa las notificaciones en tu Perfil.');return false}
+let permiso=Notification.permission;if(permiso==='default'){try{permiso=await Notification.requestPermission()}catch{permiso='denied'}}
+if(permiso!=='granted'){alert(notifEstadoTxt());return false}
+db.notificaciones={...notifPrefs(),activas:true};save();revisarNotificaciones();return true}
+async function mostrarNotif(titulo,cuerpo,clave){if(!notifSoportadas()||Notification.permission!=='granted'||!notifPrefs().activas)return;
+try{if(localStorage.getItem('cumpliaNotif_'+clave))return;localStorage.setItem('cumpliaNotif_'+clave,'1')}catch{}
+try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(titulo,{body:cuerpo,icon:'icono-192.png',badge:'icono-192.png',tag:clave,data:{url:'/'}})}catch{try{new Notification(titulo,{body:cuerpo,icon:'icono-192.png'})}catch{}}}
+function revisarNotificaciones(){if(!sessionUser||!notifPrefs().activas)return;const ahora=new Date(),hoy=iso(ahora);
+if(notifPrefs().agenda)db.agenda.forEach(e=>{if(!e.fecha)return;const f=pd(e.fecha),dias=diasHasta(f);
+if(dias===1)mostrarNotif('Mañana tienes un plan 🌸',e.titulo+' · '+(e.hora||''),'agenda1_'+e.id+'_'+e.fecha);
+if(dias===0){const [hh,mm]=(e.hora||'09:00').split(':').map(Number);const cuando=new Date(f);cuando.setHours(hh||9,mm||0,0,0);const mins=(cuando-ahora)/60000;
+if(mins<=60&&mins>-30)mostrarNotif('En 1 hora 🌸',e.titulo+' · '+(e.hora||''),'agendaH_'+e.id+'_'+e.fecha);
+else mostrarNotif('Hoy tienes un plan 🌸',e.titulo+' · '+(e.hora||''),'agenda0_'+e.id+'_'+e.fecha)}});
+if(notifPrefs().ciclo){const calc=cicloCalc();if(calc){const d=diasHasta(calc.next);
+if(d===2)mostrarNotif('Tu periodo se acerca 🌸','Llega en 2 días, según tu ciclo. Prepárate con calma.','ciclo2_'+iso(calc.next));
+if(d===0)mostrarNotif('Hoy llega tu periodo 🌸','Cuídate mucho hoy.','ciclo0_'+iso(calc.next))}}
+if(notifPrefs().journaling&&ahora.getHours()>=20&&!db.diario.some(r=>r.fecha===hoy))mostrarNotif('Tu journaling de hoy ✍️','¿Cómo te fue hoy? Escríbelo en CumplIA.','journaling_'+hoy)}
+function notificacionesCard(){ensurePerfil();const estado=el('p',{textContent:notifEstadoTxt()});
+const toggle=el('input',{type:'checkbox',checked:!!notifPrefs().activas});
+toggle.onchange=async()=>{if(toggle.checked){toggle.checked=await activarNotificaciones()}else{db.notificaciones={...notifPrefs(),activas:false};save()}estado.textContent=notifEstadoTxt()};
+const chk=(label,clave)=>{const i=el('input',{type:'checkbox',checked:notifPrefs()[clave]!==false});i.onchange=()=>{db.notificaciones={...notifPrefs(),[clave]:i.checked};save();revisarNotificaciones()};return el('label',{className:'chk'},i,label)};
+return card(h3('Notificaciones'),el('p',{textContent:'CumplIA te avisa de tu agenda (1 día antes y 1 hora antes), tu ciclo y tu journaling. Los avisos se programan en este dispositivo al abrir la app.'}),
+el('label',{className:'chk'},toggle,'Activar notificaciones'),chk('Mi agenda','agenda'),chk('Mi ciclo','ciclo'),chk('Journaling en la noche','journaling'),estado)}
+
+function preciosAno(){const p=(t,b,sub,d)=>el('div',{className:'precioCard'+(d?' destacado':'')},el('small',{textContent:t}),el('b',{textContent:b}),el('span',{textContent:sub}));
+const pago=href=>el('a',{className:'precioCard',href,target:'_blank',rel:'noopener','aria-label':'Pagar con Mercado Pago'},el('small',{textContent:'Mercado Pago'}),el('b',{textContent:'Pagar'}),el('span',{textContent:'Con el mismo correo de tu cuenta.'}),el('span',{className:'toca',textContent:'Toca para pagar →'}));
+return el('section',{className:'precios'},h3('Precios'),el('div',{className:'preciosGrid'},p('Precio fundador','$29 MXN/mes','Para las primeras 100 suscriptoras.',1),p('Anualidad de lanzamiento','$299 MXN','Equivale a $24.92 mensuales.'),p('Precio regular anual','$399 MXN','Equivale a $33.25 mensuales.'),p('Alternativa mensual','$49 MXN/mes','Para nuevas suscriptoras.')),
+el('p',{textContent:'Elige tu tarjeta para pagar con Mercado Pago. Paga con el mismo correo de tu cuenta; si pagaste con otro correo, avísanos a Soporte.'}),
+el('div',{className:'preciosGrid'},pago('https://mpago.la/22yFBXc'),pago('https://mpago.la/1pMGYzb')))}
 function traeAno(){const items=[['ritual','Mi ritual','Cierra tu año y manifiesta el que viene'],['inicio','Vision board','Fotos, frases y sueños cumplidos'],['ciclo','Calendario menstrual','Periodo, ovulación y avisos'],['habitos','Hábitos','Rachas y constancia'],['finanzas','Metas financieras','Ahorro con barra de progreso'],['bienestar','Bienestar','Emociones, sueño y gratitud'],['experiencias','Experiencias','Lugares, libros y retos'],['crecimiento','Crecimiento','Cursos y aprendizajes'],['diario','Journaling','Escribe, agradece y suelta'],['mensual','Planificación mensual','Prioridades y cierre del mes'],['retro','Retrospectiva','2 fotos por mes y carta para ti'],['inicio','Agenda femenina','Tus planes y fechas'],['yo','Respaldo en la nube','Todo en tu cuenta']];
 return el('section',{className:'trae'},h3('Esto trae CumplIA'),el('div',{className:'traeGrid'},...items.map(([ico,titulo,desc])=>{const i=el('span',{className:'ico'});i.innerHTML=ICONS[ico]||'';return el('div',{className:'traeCard'},i,el('b',{textContent:titulo}),el('span',{textContent:desc}))})))}
-function authView(){const email=el('input',{type:'email',placeholder:'correo@ejemplo.com',required:true,autocomplete:'email'});const pass=el('input',{type:'password',placeholder:'Contraseña (mín. 6 caracteres)',required:true,minLength:6,autocomplete:authMode==='login'?'current-password':'new-password'});const msg=el('p',{className:'msg',role:'status'});const submit=el('button',{className:'pri',type:'submit',textContent:authMode==='login'?'Entrar':'Crear cuenta'});const toggle=btn(authMode==='login'?'¿No tienes cuenta? Regístrate':'Ya tengo cuenta',()=>{authMode=authMode==='login'?'signup':'login';render()});
+function authView(){const email=el('input',{type:'email',placeholder:'correo@ejemplo.com',required:true,autocomplete:'email'});const pass=el('input',{type:'password',placeholder:'Contraseña (mín. 6 caracteres)',required:true,minLength:6,autocomplete:authMode==='login'?'current-password':'new-password'});const nombre=el('input',{placeholder:'Tu nombre',autocomplete:'name',maxLength:30});const msg=el('p',{className:'msg',role:'status'});
+const submit=el('button',{className:'pri',type:'submit',textContent:authMode==='login'?'Entrar':'Crear cuenta y empezar gratis'});const toggle=btn(authMode==='login'?'¿No tienes cuenta? Regístrate':'Ya tengo cuenta',()=>{authMode=authMode==='login'?'signup':'login';render()});
 const acepta=el('input',{type:'checkbox'});const aceptaLbl=el('label',{className:'chk'},acepta,el('span',{},'Acepto los ',el('a',{href:'#',textContent:'Términos y Condiciones',onclick:e=>{e.preventDefault();legalDialog('terminos')}}),' y el ',el('a',{href:'#',textContent:'Aviso de Privacidad',onclick:e=>{e.preventDefault();legalDialog('privacidad')}})));
+const zonaPago=el('div',{});
+const pintarRegistro=()=>{submit.textContent=authMode==='login'?'Entrar':(registroOpcion==='pagar'?'Crear cuenta y pagar':'Crear cuenta y empezar gratis');
+[...document.querySelectorAll('.opcionRegistro')].forEach(b=>{const sel=b.dataset.op===registroOpcion;b.classList.toggle('sel',sel);const m=b.querySelector('.marca');if(m)m.textContent=sel?'✓ Elegida':''});
+zonaPago.replaceChildren(...(authMode==='signup'&&registroOpcion==='pagar'?[el('p',{textContent:'Al crear tu cuenta, toca tu tarjeta para pagar con Mercado Pago, con el mismo correo de tu cuenta:'}),el('div',{className:'preciosGrid'},...['https://mpago.la/22yFBXc','https://mpago.la/1pMGYzb'].map(href=>el('a',{className:'precioCard',href,target:'_blank',rel:'noopener','aria-label':'Pagar con Mercado Pago'},el('small',{textContent:'Mercado Pago'}),el('b',{textContent:'Pagar'}),el('span',{className:'toca',textContent:'Toca para pagar →'}))))]:[]))};
+const opcion=(op,titulo,desc)=>{const b=el('button',{type:'button',className:'opcionRegistro',onclick:()=>{registroOpcion=op;pintarRegistro()}},el('b',{textContent:titulo}),el('span',{textContent:desc}),el('span',{className:'marca'}));b.dataset.op=op;return b};
 const fm=el('form',{onsubmit:async e=>{e.preventDefault();msg.textContent='';
-if(authMode==='signup'&&!acepta.checked){msg.textContent='Para crear tu cuenta, acepta los Términos y Condiciones y el Aviso de Privacidad.';return}if(!sb){msg.textContent='No se pudo cargar el inicio de sesión. Revisa tu conexión y recarga.';return}submit.disabled=true;try{if(authMode==='login'){const {error}=await sb.auth.signInWithPassword({email:email.value.trim(),password:pass.value});if(error)throw error}else{const {data,error}=await sb.auth.signUp({email:email.value.trim(),password:pass.value});if(error)throw error;if(!data.session)msg.textContent='Cuenta creada. Revisa tu correo para confirmarla y luego entra.'}}catch(err){console.warn('Acceso:',err?.message||err);msg.textContent=sbError(err)}submit.disabled=false}},h3(authMode==='login'?'Iniciar sesión':'Crear cuenta nueva'),el('label',{},'Correo',email),el('label',{},'Contraseña',pass),...(authMode==='signup'?[aceptaLbl]:[]),acts(submit,toggle),msg);
+if(authMode==='signup'&&!acepta.checked){msg.textContent='Para crear tu cuenta, acepta los Términos y Condiciones y el Aviso de Privacidad.';return}if(!sb){msg.textContent='No se pudo cargar el inicio de sesión. Revisa tu conexión y recarga.';return}submit.disabled=true;try{if(authMode==='login'){const {error}=await sb.auth.signInWithPassword({email:email.value.trim(),password:pass.value});if(error)throw error}else{const {data,error}=await sb.auth.signUp({email:email.value.trim(),password:pass.value,options:{data:{nombre:nombre.value.trim(),inicio:registroOpcion}}});if(error)throw error;
+db.nombre=nombre.value.trim()||db.nombre;db.registro={inicio:registroOpcion,fecha:iso(new Date())};save();
+if(!data.session)msg.textContent='Cuenta creada. Revisa tu correo para confirmarla y luego entra.'+(registroOpcion==='pagar'?' Después paga desde Precios con el mismo correo.':'');
+else if(registroOpcion==='pagar')msg.textContent='Cuenta creada 🌸 Elige tu tarjeta de pago en Precios, con el mismo correo.'}}catch(err){console.warn('Acceso:',err?.message||err);msg.textContent=sbError(err)}submit.disabled=false}},
+h3(authMode==='login'?'Iniciar sesión':'Crear cuenta nueva'),
+...(authMode==='signup'?[el('p',{},el('b',{textContent:'Elige cómo empezar:'})),el('div',{className:'registroOpciones'},opcion('gratis','🎁 Empezar gratis','Crea tu cuenta y entra a CumplIA. Sin tarjeta.'),opcion('pagar','💳 Pagar ahora','Crea tu cuenta y paga tu plan con Mercado Pago.')),zonaPago,el('label',{},'Tu nombre',nombre)]:[]),
+el('label',{},'Correo',email),el('label',{},'Contraseña',pass),...(authMode==='signup'?[aceptaLbl]:[]),acts(submit,toggle),msg);
 const resCont=el('div',{});resenasSec(resCont);
+setTimeout(pintarRegistro,0);
 return [card(h3('Hecha para mujeres 🌸'),el('p',{textContent:'Manifiesta, crea y planifica tu año soñado: ritual de cierre e inicio, vision board, metas, hábitos, journaling, bienestar y tu ciclo, todo en un solo lugar y respaldado en tu cuenta.'})),
 card(fm),traeAno(),preciosAno(),
 card(h3('Tu información es tuya'),el('p',{textContent:'No nos quedamos con tu información. Se guarda en tu cuenta, se respalda en la nube y puedes descargar tu respaldo completo cuando quieras.'})),
 resCont,faqSec(),soporteSec(),card(h3('Legal'),legalLinks())]}
 async function enterSession(user){sessionUser=user;authChecked=true;if(user&&pulledFor!==user.id){pulledFor=user.id;await pullCloud()}if(!user)pulledFor=null;render()}
-function settings(){const name=el('input',{value:db.nombre,maxLength:30}),theme=el('select',{},...TEMAS.map(([v,t])=>[v,t]).map(([v,t])=>new Option(t,v)));theme.value=db.tema;
-const file=el('input',{type:'file',accept:'.json',onchange:async()=>{try{const o=JSON.parse(await file.files[0].text());if(!valid(o))throw 0;if(confirm('Esto reemplaza todos tus datos. ¿Continuar?')){db=o;locked=false;$('#d').close();done()}}catch{alert('Ese archivo no es un respaldo válido.')}}});
-open(el('label',{},'Tu nombre',name),el('label',{},'Color',theme),calificaCard(),preciosAno(),soporteSec(),card(h3('Legal'),legalLinks()),acts(btn('Guardar',()=>{db.nombre=name.value.trim();applyTema(theme.value);$('#d').close();done()},'pri'),btn('Cerrar sesión',async()=>{$('#d').close();if(sb)await sb.auth.signOut()}),btn('Descargar respaldo',()=>el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'})),download:'mi-ano-sonado.json'}).click())),el('label',{},'Restaurar respaldo',file))}
-function render(){asistente();db.tema=normTema(db.tema);document.documentElement.dataset.t=db.tema;const tb=btn('',temaDialog);tb.innerHTML=ICONS.tema+'<span>Tema</span>';$('#temaBar').replaceChildren(tb);$('#h').innerHTML='<div class="hero"><img class="logoCumplia" src="logo-cumplia.png" alt="CumplIA"><div class="titulo">'+(db.nombre?'El año de '+db.nombre:'CumplIA')+'</div><div class="sub">Mi Año Soñado · AppIA - 2026</div></div>';
+function settings(){ensurePerfil();const p=db.perfil;
+const name=el('input',{value:db.nombre,maxLength:30}),ciudad=el('input',{value:p.ciudad||'',maxLength:60,placeholder:'Tu ciudad'}),nacimiento=el('input',{type:'date',value:p.nacimiento||''}),palabra=el('input',{value:db.palabra||'',maxLength:30,placeholder:'Tu palabra del año'});
+const theme=el('select',{},...TEMAS.map(([v,t])=>new Option(t.trim(),v)));theme.value=db.tema==='noche'?(db.temaDia||'rosa'):db.tema;
+const fotoImg=p.foto?el('img',{className:'avatar',src:p.foto,alt:'Tu foto'}):el('div',{className:'avatar',style:'display:flex;align-items:center;justify-content:center;font-size:34px;background:var(--soft)',textContent:'🌸'});
+const fotoFile=el('input',{type:'file',accept:'image/*',hidden:true,onchange:async()=>{if(!fotoFile.files[0])return;const img=await imagenComprimida(fotoFile.files[0]);if(img){db.perfil.foto=img;save();settings()}else alert('No pude abrir esa imagen.')}});
+const file=el('input',{type:'file',accept:'.json',onchange:async()=>{try{const o=JSON.parse(await file.files[0].text());if(!valid(o))throw 0;if(confirm('Esto reemplaza todos tus datos. ¿Continuar?')){db=o;locked=false;normalizeDb();$('#d').close();done()}}catch{alert('Ese archivo no es un respaldo válido.')}}});
+open(card(el('div',{className:'perfilHead'},fotoImg,h3(db.nombre?'Hola, '+db.nombre.split(/\s+/)[0]+' 👋':'Mi perfil'),el('p',{textContent:(sessionUser?.email||'')+(p.ciudad?' · '+p.ciudad:'')})),acts(btn('Cambiar mi foto',()=>fotoFile.click()),p.foto?btn('Quitar foto',()=>{delete db.perfil.foto;save();settings()}):''),fotoFile),
+el('label',{},'Tu nombre',name),el('label',{},'Ciudad',ciudad),el('label',{},'Fecha de nacimiento',nacimiento),el('label',{},'Mi palabra del año',palabra),el('label',{},'Tema',theme),
+acts(btn('Guardar mi perfil',()=>{db.nombre=name.value.trim();db.perfil={...db.perfil,ciudad:ciudad.value.trim(),nacimiento:nacimiento.value};db.palabra=palabra.value.trim();applyTema(db.tema==='noche'?'noche':theme.value);if(db.tema==='noche')db.temaDia=theme.value;$('#d').close();done()},'pri')),
+notificacionesCard(),calificaCard(),
+card(h3('Mi suscripción'),el('p',{textContent:'Fundadora $29 MXN/mes (primeras 100) · Anualidad de lanzamiento $299 · Regular $399 al año · $49 MXN/mes. Paga con el mismo correo de tu cuenta.'}),preciosAno()),
+soporteSec(),card(h3('Legal'),legalLinks()),
+card(h3('Tu información es tuya'),el('p',{textContent:'Descarga tu respaldo completo cuando quieras. No nos quedamos con tu información.'}),acts(btn('Descargar respaldo',()=>el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'})),download:'cumplia-respaldo.json'}).click())),el('label',{},'Restaurar respaldo',file)),
+acts(btn('Cerrar sesión',async()=>{$('#d').close();if(sb)await sb.auth.signOut()}),btn('Cerrar',()=>$('#d').close())))}
+function render(){asistente();const ab=$('#asisBtn');if(ab)ab.hidden=!sessionUser;if(!sessionUser){const pan=$('#asisPanel');if(pan)pan.hidden=true;asisAbierto=false}db.tema=normTema(db.tema);document.documentElement.dataset.t=db.tema;const tb=btn('',temaDialog);tb.innerHTML=ICONS.tema+'<span>Tema</span>';$('#temaBar').replaceChildren(tb,diaNocheBtn());$('#h').innerHTML='<div class="hero"><img class="logoCumplia" src="logo-cumplia.png" alt="CumplIA"><div class="titulo">'+(db.nombre?'El año de '+db.nombre:'CumplIA')+'</div><div class="sub">Mi Año Soñado · AppIA - 2026</div></div>';
 if(!authChecked){$('#nav').replaceChildren();$('#m').replaceChildren(card(h3('Cargando…')));return}
 if(!sessionUser){$('#nav').replaceChildren();$('#m').replaceChildren(...authView());return}
-$('#nav').replaceChildren(...[...Object.entries(VIEWS),['yo',['yo','Mi espacio']]].map(([k,[i,t]])=>{const b=btn('',()=>{if(k==='yo')return settings();view=k;render()});b.innerHTML=ICONS[i]+'<span>'+t+'</span>';b.setAttribute('aria-current',k===view);b.setAttribute('aria-label',t);return b}));
-$('#m').replaceChildren(banner(view),...VIEWS[view][2]())}
+$('#nav').replaceChildren(...[...Object.entries(VIEWS),['yo',['yo','Perfil']]].map(([k,[i,t]])=>{const b=btn('',()=>{if(k==='yo')return settings();view=k;render()});b.innerHTML=ICONS[i]+'<span>'+t+'</span>';b.setAttribute('aria-current',k===view);b.setAttribute('aria-label',t);return b}));
+$('#m').replaceChildren(banner(view),...VIEWS[view][2]());revisarNotificaciones()}
 render();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&sessionUser)pushCloud()});
 (async()=>{if(!sb){authChecked=true;render();return}const {data:{session}}=await sb.auth.getSession();await enterSession(session?.user||null);sb.auth.onAuthStateChange(async(_e,s)=>{await enterSession(s?.user||null)})})();
