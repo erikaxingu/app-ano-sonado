@@ -265,15 +265,21 @@ ritual:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="#fff" stro
 yo:'<svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="7" fill="'+SF+'" stroke="'+AC+'" stroke-width="2.4"/><path d="M11 40 C13 31 18 28 24 28 C30 28 35 31 37 40" fill="none" stroke="'+AC+'" stroke-width="2.6" stroke-linecap="round"/></svg>',
 tema:'<svg viewBox="0 0 48 48"><circle cx="17" cy="18" r="8" fill="'+SF+'"/><circle cx="31" cy="18" r="8" fill="'+AC+'" opacity=".55"/><circle cx="24" cy="30" r="8" fill="'+GD+'" opacity=".65"/></svg>',
 asistente:'<svg viewBox="0 0 48 48"><path d="M10 12 H38 V32 H24 L15 40 V32 H10Z" fill="#fff" stroke="'+AC+'" stroke-width="2.4" stroke-linejoin="round"/><circle cx="18" cy="22" r="2.4" fill="'+AC+'"/><circle cx="24" cy="22" r="2.4" fill="'+GD+'"/><circle cx="30" cy="22" r="2.4" fill="'+AC+'"/></svg>'};
+function estrellaLogo(cx,cy,r){const w=Math.round(r*.16*10)/10;return '<g><path d="M'+cx+' '+(cy-r)+' Q'+(cx+w)+' '+(cy-w)+' '+(cx+r)+' '+cy+' Q'+(cx+w)+' '+(cy+w)+' '+cx+' '+(cy+r)+' Q'+(cx-w)+' '+(cy+w)+' '+(cx-r)+' '+cy+' Q'+(cx-w)+' '+(cy-w)+' '+cx+' '+(cy-r)+'Z" fill="#f28bab"/><path d="M'+cx+' '+(cy-r)+' Q'+(cx-w)+' '+(cy-w)+' '+(cx-r)+' '+cy+' Q'+(cx-w)+' '+(cy+w)+' '+cx+' '+(cy+r)+'Z" fill="#14586b"/></g>'}
 function heroArt(){return '<svg viewBox="0 0 520 118" aria-hidden="true">'
 +'<path d="'+archPath(260,8,150,104)+'" fill="#ffffff88" stroke="'+AC+'" stroke-width="2"/>'
 +'<circle cx="260" cy="52" r="24" fill="'+SF+'"/><circle cx="260" cy="52" r="11" fill="'+GD+'"/>'
 +'<circle cx="120" cy="62" r="17" fill="'+SF+'"/><circle cx="168" cy="84" r="10" fill="#fff"/><circle cx="400" cy="62" r="17" fill="'+SF+'"/><circle cx="352" cy="84" r="10" fill="#fff"/>'
 +'<path d="M92 96 H188 M332 96 H428" stroke="'+AC+'" stroke-width="3" stroke-linecap="round"/></svg>'}
 const SUBS={inicio:'Tu vision board, tu agenda y tu palabra del año',ciclo:'Periodo, ovulación, síntomas y avisos',reportes:'Lo que has hecho en general',metas:'Metas por categorías, paso a paso',habitos:'Rachas y constancia con calma',plan:'Tu año por trimestres',finanzas:'Ahorro, compras y viajes soñados',bienestar:'Emociones, energía y autocuidado',experiencias:'Lugares, libros y retos por vivir',crecimiento:'Cursos, habilidades y aprendizajes',diario:'Journaling: escribe, agradece y suelta',ritual:'Cierra tu año, manifiesta y crea el que viene',mensual:'Objetivos y cierre de cada mes',retro:'Tu año en retrospectiva',logros:'Todo lo que ya lograste'};
-function banner(k){const t=VIEWS[k][1];return el('section',{className:'banner',innerHTML:
+function banner(k){const t=VIEWS[k][1];const lados=k==='inicio'
+?estrellaLogo(140,44,21)+estrellaLogo(380,44,21)
++'<circle cx="94" cy="63" r="2" fill="#14586b"/><circle cx="106" cy="66" r="3" fill="#14586b"/><circle cx="119" cy="67" r="4" fill="#f28bab"/><circle cx="426" cy="63" r="2" fill="#14586b"/><circle cx="414" cy="66" r="3" fill="#14586b"/><circle cx="401" cy="67" r="4" fill="#f28bab"/>'
++'<circle cx="188" cy="62" r="8" fill="#fff"/><circle cx="332" cy="62" r="8" fill="#fff"/>'
+:'<circle cx="140" cy="48" r="14" fill="'+SF+'"/><circle cx="380" cy="48" r="14" fill="'+SF+'"/><circle cx="188" cy="62" r="8" fill="#fff"/><circle cx="332" cy="62" r="8" fill="#fff"/>';
+return el('section',{className:'banner',innerHTML:
 '<svg viewBox="0 0 520 86" aria-hidden="true"><path d="'+archPath(260,4,110,78)+'" fill="#ffffff88" stroke="'+AC+'" stroke-width="1.8"/>'
-+'<circle cx="140" cy="48" r="14" fill="'+SF+'"/><circle cx="380" cy="48" r="14" fill="'+SF+'"/><circle cx="188" cy="62" r="8" fill="#fff"/><circle cx="332" cy="62" r="8" fill="#fff"/>'
++lados
 +'<path d="M112 72 H208 M312 72 H408" stroke="'+AC+'" stroke-width="3" stroke-linecap="round"/></svg>'
 +'<div style="width:52px;height:52px;margin:-58px auto 2px;position:relative">'+ICONS[k]+'</div>'
 +'<h2>'+t+'</h2><p>'+(SUBS[k]||'')+'</p>'})}
